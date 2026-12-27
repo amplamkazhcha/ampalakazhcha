@@ -47,8 +47,6 @@ h2{font-size:1.15rem;color:var(--dark);border-left:6px solid var(--kaavi);paddin
 #big img{max-width:100%;max-height:80vh}#big a{color:var(--gold)}
 #note{margin-top:10px;background:#fff0b8;border-radius:10px;padding:8px 10px;font-size:.88rem}
 footer{margin-top:26px;background:var(--dark);color:#ffe7b8;text-align:center;font-size:.83rem;padding:18px 14px}
-.dr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:700}
-.dr small{display:block;font-weight:400;color:var(--muted)}#more{width:100%}
 [hidden]{display:none!important}
 /* ക്ഷേത്ര ബോർഡർ */
 body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:7px;z-index:5;pointer-events:none;background:repeating-linear-gradient(180deg,#c8901a 0 3px,#ffd766 3px 9px,#7c1c05 9px 12px,#ffd766 12px 18px)}
@@ -95,17 +93,14 @@ body::before{left:0}body::after{right:0}
   <h2>വരാനിരിക്കുന്ന ഉത്സവങ്ങൾ</h2><div id="upcoming"></div>
   <h2><button id="pastBtn">കഴിഞ്ഞ ഉത്സവങ്ങൾ ▾</button></h2><div id="past" hidden></div>
 
-  <h2>🛕 ക്ഷേത്രങ്ങൾ <span class="sm" id="dirCount"></span></h2>
-  <div class="sm">മുകളിലെ ജില്ലയും തിരച്ചിലും ഈ ലിസ്റ്റിനും ബാധകം.</div>
-  <div id="dir"></div><button id="more" hidden>കൂടുതൽ കാണിക്കുക ▾</button>
-
+  <p><a href="temples.html">🛕 ജില്ല തിരിച്ചുള്ള എല്ലാ ക്ഷേത്രങ്ങളും ›</a></p>
   <h2>മഹാക്ഷേത്രങ്ങൾ</h2><div class="temples" id="temples"></div>
   <p><a id="upload" href="#">⬆ ഉത്സവ നോട്ടീസ് അയക്കുക</a></p>
 </main>
 <div class="kasavu" style="margin-top:26px"></div>
 <footer style="margin-top:0">വിവരങ്ങൾ പൊതു നോട്ടീസുകളെ ആശ്രയിച്ചുള്ളതാണ്. പോകുന്നതിനു മുമ്പ് ക്ഷേത്ര കമ്മിറ്റിയോട് ഉറപ്പുവരുത്തുക.</footer>
 <script>
-const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwAiRQEZ_j2YDHcle1Kfp-8an5qxE5NZw3YzoVADgaN7WGGxvZw7ruMvVYrjddf23kAWA/exec"; // Apps Script web app URL
+const UPLOAD_URL = ""; // Apps Script web app URL
 const YM_RAW = "https://raw.githubusercontent.com/theyyamwiki/theyyam-calendar/main/year_mapping.csv";
 // ഓരോന്നിനും പിന്നീട് സ്വന്തം പേജ് വരുമ്പോൾ ഇവിടെ url ചേർക്കാം
 const TEMPLES = [["ഗുരുവായൂർ","തൃശ്ശൂർ"],["ശബരിമല","പത്തനംതിട്ട"],["ആറ്റുകാൽ","തിരുവനന്തപുരം"],["കൊട്ടിയൂർ","കണ്ണൂർ"],["തിരുനെല്ലി","വയനാട്"],["പറശ്ശിനിക്കടവ്","കണ്ണൂർ"],["തളിപ്പറമ്പ് രാജരാജേശ്വരം","കണ്ണൂർ"],["മധൂർ","കാസർഗോഡ്"]];
@@ -117,7 +112,6 @@ const add = (k,n) => new Date(Date.parse(k)+n*864e5).toISOString().slice(0,10);
 const diff = (a,b) => Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const fmt = k => k.split('-').reverse().join('-');
 let news = [], data = [], ym = {}, sel = today(), shownToday = sel, me = null;
-let dir = [], pages = [], limit = 20;
 
 function readYearMap(text){
   const lines = text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(l=>l.split(',').map(s=>s.trim()));
@@ -162,12 +156,11 @@ function card(f, ref){
   const share = `🪔 ${f.festival}\n${f.temple}, ${f.district}\n📅 ${fmt(f.start)} - ${fmt(f.end)}\n${location.href.split('#')[0]}`;
   return `<article class="card ${live?'live':''}"><div class="info">
     <span class="tag">${tag}</span>
-    <div class="tn">${/^t\/([0-9a-f]{10}|temp-\d{3,})\.html$/.test(f.page||"") ? `<a href="${f.page}">${esc(f.temple)} ›</a>` : esc(f.temple)}</div><div>${esc(f.festival)}</div>
+    <div class="tn">${/^t\/[0-9a-f]{10}\.html$/.test(f.page||"") ? `<a href="${f.page}">${esc(f.temple)} ›</a>` : esc(f.temple)}</div><div>${esc(f.festival)}</div>
     <div class="sm">📍 ${esc([f.place,f.district].filter(Boolean).join(", "))}${d!=null?` · ${d.toFixed(1)} കി.മീ. (നേർദൂരം)`:""}</div>
     <div class="sm">📅 ${fmt(f.start)} – ${fmt(f.end)}</div>
     <div class="acts"><a href="${esc(route)}" target="_blank" rel="noopener">🚗 വഴി</a>
     ${ok?`<a href="${esc(f.notice)}" target="_blank" rel="noopener">📄 നോട്ടീസ്</a>`:""}
-    ${/^https:\/\//.test(f.live||"")?`<a href="${esc(f.live)}" target="_blank" rel="noopener">🔴 ലൈവ്</a>`:""}
     <a href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">ഷെയർ</a></div>
   </div>${thumb}</article>`;
 }
@@ -186,28 +179,7 @@ function ticker(){
   $('ticker').style.animationDuration = Math.max(20, s.length/5)+"s";
 }
 
-// temples.csv -> വരികൾ (ഉദ്ധരണിയിലെ കോമ ഉൾപ്പെടെ)
-function csv(text){
-  const rows = text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(l => [...l.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map(m => m[1].replace(/^"|"$/g,'').replace(/""/g,'"').trim()));
-  const h = rows.shift();
-  return rows.map(a => Object.fromEntries(h.map((k,i) => [k, a[i]||""])));
-}
-const norm = s => String(s||"").replace(/[\s\u200c\u200d]+/g,'').toLowerCase();
-
-function directory(){
-  const q = $('q').value.trim().toLowerCase(), dist = $('dist').value;
-  const a = dir.filter(t => (!dist||t.district===dist) && [t.id,t.temple,t.temple_ml,t.place,t.taluk].join(' ').toLowerCase().includes(q));
-  $('dirCount').textContent = `(${a.length})`;
-  $('dir').innerHTML = a.slice(0,limit).map(t => {
-    const p = pages.find(x => x.id===t.id) || pages.find(x => !x.id && x.district===t.district && [norm(t.temple),norm(t.temple_ml)].filter(Boolean).includes(norm(x.name)));
-    const url = p ? p.page : `khethram.html?t=${encodeURIComponent(t.temple)}&d=${encodeURIComponent(t.district)}&p=${encodeURIComponent(t.place)}`;
-    return `<a class="dr" href="${esc(url)}">${esc(t.temple_ml||t.temple)} ›<small>${esc(t.id)} · 📍 ${esc([t.place,t.district].filter(Boolean).join(', '))}${t.grade?` · ഗ്രേഡ് ${esc(t.grade)}`:''}</small></a>`;
-  }).join('') || '<p class="sm">ക്ഷേത്രം കണ്ടില്ല.</p>';
-  $('more').hidden = a.length <= limit;
-}
-
 function render(){
-  directory();
   ticker();
   panchang();
   const q = $('q').value.trim().toLowerCase(), dist = $('dist').value;
@@ -222,8 +194,7 @@ function render(){
 
 $('prev').onclick = () => { sel = add(sel,-1); render(); };
 $('next').onclick = () => { sel = add(sel,1); render(); };
-$('q').oninput = $('dist').onchange = () => { limit = 20; render(); };
-$('more').onclick = () => { limit += 40; directory(); };
+$('q').oninput = $('dist').onchange = render;
 $('pastBtn').onclick = () => $('past').hidden = !$('past').hidden;
 $('near').onclick = () => {
   if (!navigator.geolocation) { $('msg').textContent = "ലൊക്കേഷൻ ലഭ്യമല്ല."; return; }
@@ -247,16 +218,21 @@ else $('upload').onclick = e => { e.preventDefault(); alert("അപ്‌ലോ�
 setInterval(() => { const t = today(); if (t!==shownToday) { if (sel===shownToday) sel = t; shownToday = t; render(); } }, 60000);
 
 const get = u => fetch(u,{cache:'no-cache'}).then(r => { if(!r.ok) throw 0; return r.text(); });
-get('year_mapping.csv').catch(() => get(YM_RAW)).then(t => { readYearMap(t); render(); }).catch(() => {});
+// ഫയൽ ഇല്ലെങ്കിൽ Cloudflare പകരം index.html തരും, അതിനാൽ ഉള്ളടക്കം പരിശോധിക്കണം
+const csvText = t => {
+  if (!t.slice(0,300).includes(',')) t = new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')), c => c.charCodeAt(0)));
+  if (!t.slice(0,300).includes('gri_year')) throw 0;
+  return t;
+};
+get('year_mapping.csv').then(csvText).catch(() => get(YM_RAW).then(csvText))
+  .then(t => { readYearMap(t); render(); }).catch(() => {});
 
 // utsavam.json ഇല്ലെങ്കിൽ കാണിക്കുന്ന സാങ്കൽപ്പിക മാതൃകകൾ
 const sampleNotice = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="#e65c12"/><text x="150" y="200" font-size="36" text-anchor="middle" fill="#fff">SAMPLE</text></svg>');
 const sample = () => [["മാതൃകാ ക്ഷേത്രം 1","താലപ്പൊലി മഹോത്സവം","കണ്ണൂർ",-1,2,sampleNotice],["മാതൃകാ ക്ഷേത്രം 2","തിറ മഹോത്സവം","കോഴിക്കോട്",8,10,""],["മാതൃകാ ക്ഷേത്രം 3","ആറാട്ട് ഉത്സവം","കാസർഗോഡ്",-20,-15,""]]
   .map(([temple,festival,district,a,b,notice]) => ({temple,festival,district,place:"സ്ഥലം",start:add(today(),a),end:add(today(),b),notice}));
-get('utsavam.json').then(JSON.parse).then(j => { news = j.filter(x=>x.news).map(x=>x.news); data = j.filter(x=>x.temple);
-  pages = [...data.filter(x=>x.page).map(x=>({id:x.id,name:x.temple,district:x.district,page:x.page})), ...j.filter(x=>x.pt).map(x=>({id:x.id,name:x.pt,district:x.district,page:x.page}))]; render(); })
+get('utsavam.json').then(JSON.parse).then(j => { news = j.filter(x=>x.news).map(x=>x.news); data = j.filter(x=>x.temple); render(); })
   .catch(() => { data = sample(); news = ["ഇതൊരു മാതൃകാ വാർത്തയാണ്"]; $('note').textContent = "ടെസ്റ്റ് മോഡ്: ഉത്സവ വിവരങ്ങൾ സാങ്കൽപ്പികമാണ്."; $('note').hidden = false; render(); });
-get('temples.csv').then(t => { dir = csv(t); directory(); }).catch(() => { $('dir').innerHTML = '<p class="sm">temples.csv കിട്ടിയില്ല.</p>'; });
 render();
 </script>
 </body>
