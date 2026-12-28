@@ -36,6 +36,8 @@ h2{font-size:1.15rem;color:var(--dark);border-left:6px solid var(--kaavi);paddin
 .tag{display:inline-block;background:var(--main);color:#fff;border-radius:20px;padding:1px 10px;font-size:.82rem}
 .thumb{width:84px;height:108px;padding:0;flex:none;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.need{width:84px;height:108px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--main);border-radius:12px;padding:4px;font-size:.82rem;font-weight:700;line-height:1.4}
+.acts a.lv{background:#c00;border-color:#c00;color:#fff}
 .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .acts a{border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:.88rem;min-height:36px}
 .row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1;min-width:0}
@@ -201,6 +203,11 @@ function card(f, ref){
   const ok = /^(https:\/\/|data:image\/)/.test(f.notice||""), id = driveId(f.notice);
   const img = id ? `https://drive.google.com/thumbnail?id=${id}&sz=w400` : /^data:image|\.(jpe?g|png|webp)$/i.test(f.notice) ? f.notice : "";
   const thumb = ok && img ? `<button class="thumb" data-img="${esc(id?img.replace('w400','w1600'):img)}" data-full="${esc(f.notice)}" aria-label="നോട്ടീസ് കാണുക"><img src="${esc(img)}" alt="നോട്ടീസ്" loading="lazy" onerror="this.parentNode.remove()"></button>` : "";
+  // നോട്ടീസ് ഇല്ലാത്ത, കഴിയാത്ത ഉത്സവത്തിന് സമർപ്പിക്കാനുള്ള ബോക്സ്
+  const fd = /^https:\/\/festival-diaries\.com\//.test(f.notice||"");
+  const need = !thumb && (!ok || fd) && f.end >= today() && UPLOAD_URL
+    ? `<a class="need" target="_blank" rel="noopener" href="${esc(UPLOAD_URL + "?" + new URLSearchParams({temple:f.temple,festival:f.festival,district:f.district,place:f.place||"",start:f.start,end:f.end}))}">📄 നോട്ടീസ് സമർപ്പിക്കൂ</a>` : "";
+  const lv = lives[f.id] || (/^https:\/\//.test(f.live||"") ? f.live : "");
   const d = km(f);
   const route = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(isFinite(parseFloat(f.lat))&&isFinite(parseFloat(f.lng)) ? f.lat+","+f.lng : [f.temple,f.place,f.district].join(", "));
   const share = `🪔 ${f.festival}\n${f.temple}, ${f.district}\n📅 ${fmt(f.start)} - ${fmt(f.end)}\n${location.origin+location.pathname}?f=${encodeURIComponent(fkey(f))}`;
@@ -211,10 +218,10 @@ function card(f, ref){
     <div class="sm"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg> ${fmt(f.start)} – ${fmt(f.end)}</div>
     ${f.by||f.ok?`<div class="sm">${esc([f.by&&"അപ്‌ലോഡ്: "+f.by, f.ok&&"അംഗീകരിച്ചത്: "+f.ok].filter(Boolean).join(" · "))}</div>`:""}
     ${f.programs?`<details class="kala"${params.get('f')?' open':''}><summary>കലാപരിപാടികൾ</summary><ul>${String(f.programs).split('\n').filter(Boolean).map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`:""}
-    <div class="acts"><a href="${esc(route)}" target="_blank" rel="noopener">വഴി</a>
+    <div class="acts">${lv?`<a class="lv" href="${esc(lv)}" target="_blank" rel="noopener">🔴 ലൈവ്</a>`:""}<a href="${esc(route)}" target="_blank" rel="noopener">വഴി</a>
     ${ok?`<a href="${esc(f.notice)}" target="_blank" rel="noopener">📄 നോട്ടീസ്</a>`:""}
     <a href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">ഷെയർ</a></div>
-  </div>${thumb}</article>`;
+  </div>${thumb || need}</article>`;
 }
 
 // ഷീറ്റിലെ വാർത്തകളും ഇന്ന് / നാളെ നടക്കുന്ന ഉത്സവങ്ങളും
@@ -234,6 +241,7 @@ function ticker(){
 // ---- ഉപപേജുകൾ: ?d=ജില്ല, ?v=today/week/month, ?m=2027-01, ?k=മലയാളമാസം, ?c=വിഭാഗം, ?f=ഉത്സവം ----
 const fkey = f => (f.id || f.temple) + '~' + f.start;
 const CATS = [['തെയ്യം / കളിയാട്ടം',/തെയ്യം|തിറ|കളിയാട്ട|തിരുവപ്പന/],['പൂരം / വേല',/പൂരം|വേല|കുമ്മാട്ടി/],['താലപ്പൊലി',/താലപ്പൊലി/],['പൊങ്കാല',/പൊങ്കാല/],['ആറാട്ട് / കൊടിയേറ്റ്',/ആറാട്ട്|കൊടിയേറ്റ/]];
+let lives = {}; // അംഗീകരിച്ച ലൈവ് ലിങ്കുകൾ
 const params = new URLSearchParams(location.search);
 const monthName = m => new Date(m+'-15T12:00:00+05:30').toLocaleDateString('ml-IN',{timeZone:'Asia/Kolkata',month:'long',year:'numeric'});
 const chip = (q,text,n) => `<a href="?${q}=${encodeURIComponent(text[0])}">${esc(text[1])}${n?` (${n})`:''}</a>`;
@@ -316,6 +324,7 @@ if (UPLOAD_URL) { $('barUp').href = UPLOAD_URL; $('upload').href = UPLOAD_URL; $
 else $('volunteer').hidden = true;
 if (!UPLOAD_URL) $('upload').onclick = e => { e.preventDefault(); alert("അപ്‌ലോഡ് ഫോം ഇനിയും ബന്ധിപ്പിച്ചിട്ടില്ല"); };
 // അർദ്ധരാത്രി കഴിഞ്ഞാൽ പുതിയ ദിവസത്തിലേക്ക്
+if (UPLOAD_URL) fetch(UPLOAD_URL + '?api=media').then(r => r.json()).then(m => { lives = m.live || {}; render(); }).catch(() => {});
 setInterval(() => { const t = today(); if (t!==shownToday) { if (sel===shownToday) sel = t; shownToday = t; render(); } }, 60000);
 
 const get = u => fetch(u,{cache:'no-cache'}).then(r => { if(!r.ok) throw 0; return r.text(); });
