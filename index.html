@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a62b0c">
-<title>ക്ഷേത്രോത്സവങ്ങൾ - ചായില്യം ഗ്രൂപ്പ്</title>
+<title>ഉത്സവം - ചായില്യം ഗ്രൂപ്പ്</title>
 <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--main:#a62b0c;--dark:#7c1c05;--kaavi:#e65c12;--gold:#ffc857;--bg:#fff5ea;--line:#f3c99a;--text:#2e1206;--muted:#80604f}
@@ -66,11 +66,15 @@ nav a{flex:none;color:#ffe29a;text-decoration:none;padding:5px 11px;border:1px s
 nav a[aria-current]{background:#ffc857;color:#3a0d00}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:#fff;border:1px solid #d9a441;border-radius:20px;padding:6px 12px;text-decoration:none;color:#7c1c05}
 .tn a,a.fl{color:inherit}
+#theyyam{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px 14px;background:#a62b0c;color:#fff;border-radius:14px;text-decoration:none}#theyyam span{font-size:1.8rem}#theyyam small{margin-left:auto;color:#ffe29a}
+header.img>b,header.img>span,header.img>svg.temple{display:none}
+header.img{background:#000}
+#hero{display:block;width:100%;max-width:900px;margin:0 auto;aspect-ratio:8/3;object-fit:cover;border-radius:12px 12px 0 0}
 .kala{background:#fff1d6;border-radius:10px;padding:6px 10px;margin:6px 0}.kala summary{font-weight:700;cursor:pointer}.kala ul{margin:6px 0 0;padding-left:18px;font-size:.9rem}
 </style>
 </head>
 <body>
-<header><div class="toran"></div><b>ക്ഷേത്രോത്സവങ്ങൾ</b><span>കേരളത്തിലെ 14 ജില്ലകൾ</span><svg class="temple" viewBox="0 0 400 156" role="img" aria-label="കേരള ശൈലിയിലുള്ള ക്ഷേത്രവും നിലവിളക്കുകളും">
+<header><div class="toran"></div><b>ഉത്സവം</b><span>കേരളത്തിലെ 14 ജില്ലകൾ</span><img id="hero" src="header.jpg" alt="" hidden onload="this.hidden=false;this.parentNode.classList.add('img')" onerror="this.remove()"><svg class="temple" viewBox="0 0 400 156" role="img" aria-label="കേരള ശൈലിയിലുള്ള ക്ഷേത്രവും നിലവിളക്കുകളും">
 <path d="M200 4l4 12q6 4 0 9v7h-8v-7q-6-5 0-9z" fill="#ffc857"/>
 <path d="M200 28L252 62q8 5 18 4v8H130v-8q10 1 18-4z" fill="#8f2a08" stroke="#ffc857" stroke-width="2"/>
 <path d="M148 74h104v18H148z" fill="#fbe3bd"/>
@@ -82,7 +86,7 @@ nav a[aria-current]{background:#ffc857;color:#3a0d00}
 <div class="kasavu"></div>
 <div class="news" id="newsBar" hidden><b>📢 വാർത്ത</b><div class="track"><span id="ticker"></span></div></div>
 <nav id="nav" aria-label="പേജുകൾ"><a href="./">ഹോം</a><a href="?v=today">ഇന്ന്</a><a href="?v=week">ഈ ആഴ്ച</a><a href="?v=month">ഈ മാസം</a><a href="?v=districts">ജില്ലകൾ</a><a href="?v=calendar">കലണ്ടർ</a><a href="temples.html">ക്ഷേത്രങ്ങൾ</a></nav>
-<main class="wrap"><div id="page" hidden></div><div id="home">
+<main class="wrap"><div id="page" hidden></div><div id="home"><a id="theyyam" href="https://www.theyyamcalendar.in/" target="_blank" rel="noopener"><span aria-hidden="true">📅</span><b>തെയ്യം കലണ്ടർ</b><small>theyyamcalendar.in ›</small></a>
   <section class="day" aria-live="polite">
     <button id="prev" aria-label="തലേ ദിവസം">‹</button>
     <div id="panchang"></div>
@@ -224,7 +228,7 @@ function route(){
   $('home').hidden = sub; $('page').hidden = !sub;
   $('page').innerHTML = sub ? `<h2>${esc(title)}</h2>${body}` : '';
   $('browse').innerHTML = sub ? '' : cats() + '<h2>ജില്ലകൾ</h2>' + dChips() + calendar();
-  if (sub) document.title = title + ' - ക്ഷേത്രോത്സവങ്ങൾ';
+  if (sub) document.title = title + ' - ഉത്സവം';
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === (location.search || './')));
 }
 

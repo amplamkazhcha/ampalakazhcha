@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ക്ഷേത്രം - ക്ഷേത്രോത്സവങ്ങൾ</title>
+<title>ക്ഷേത്രം - ഉത്സവം</title>
 <style>
 body{margin:0;background:#fff5ea;color:#2e1206;font-family:Manjari,"Noto Sans Malayalam",sans-serif;line-height:1.5}
 header{background:linear-gradient(135deg,#7c1c05,#e65c12);color:#fff;text-align:center;padding:16px;border-bottom:8px double #ffd766}
@@ -8,14 +8,43 @@ header a{color:#ffe29a;text-decoration:none}h1{margin:8px 0;font-size:1.5rem;ove
 main{max-width:560px;margin:auto;padding:12px}
 .go{display:block;text-align:center;background:#a62b0c;color:#fff;border-radius:24px;padding:12px;text-decoration:none;margin-top:12px}
 </style></head><body>
-<header><a href="./">‹ ക്ഷേത്രോത്സവങ്ങൾ</a><h1 id="name"></h1><div id="where"></div></header>
-<main><p>ഈ ക്ഷേത്രത്തിലെ ഉത്സവ, പൂജ വിവരങ്ങൾ ഇനിയും ചേർത്തിട്ടില്ല.</p>
-<a class="go" id="map" target="_blank" rel="noopener">🚗 ക്ഷേത്രത്തിലേക്കുള്ള വഴി</a></main>
+<header><a href="./">‹ ഉത്സവം</a><h1 id="name"></h1><div id="where"></div></header>
+<main><div id="fest"></div><p id="none">ഈ ക്ഷേത്രത്തിലെ ഉത്സവ, പൂജ വിവരങ്ങൾ ഇനിയും ചേർത്തിട്ടില്ല.</p>
+<a class="go" id="map" target="_blank" rel="noopener">🚗 ക്ഷേത്രത്തിലേക്കുള്ള വഴി</a>
+<a class="go" id="share" target="_blank" rel="noopener">📤 വാട്സാപ്പിൽ പങ്കിടുക</a></main>
 <script>
-const q = new URLSearchParams(location.search), t = q.get('t')||'ക്ഷേത്രം', p = q.get('p')||'', d = q.get('d')||'';
-const where = [p,d].filter(Boolean).join(', ');
-document.title = t + ' - ക്ഷേത്രോത്സവങ്ങൾ';
-document.getElementById('name').textContent = '🛕 ' + t;
-document.getElementById('where').textContent = '📍 ' + where;
-document.getElementById('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t+', '+where);
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search), id = (q.get('id')||'').toLowerCase();
+function show(t, p, d){
+  const where = [p,d].filter(Boolean).join(', ');
+  document.title = t + ' - ഉത്സവം';
+  $('name').textContent = '🛕 ' + t;
+  $('where').textContent = where ? '📍 ' + where : '';
+  $('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t+', '+where);
+  $('share').href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + location.href);
+}
+function parse(s){
+  const rows=[]; let row=[], v='', quoted=false;
+  s=s.replace(/^\uFEFF/,'');
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(quoted){ if(c==='"'){ if(s[i+1]==='"'){v+='"';i++} else quoted=false } else v+=c }
+    else if(c==='"') quoted=true;
+    else if(c===','){row.push(v);v=''}
+    else if(c==='\n'){row.push(v);rows.push(row);row=[];v=''}
+    else if(c!=='\r') v+=c;
+  }
+  if(v||row.length){row.push(v);rows.push(row)}
+  const head=(rows.shift()||[]).map(h=>h.trim().toLowerCase());
+  return rows.map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||'').trim()])));
+}
+const get = u => fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()});
+show(q.get('t')||'ക്ഷേത്രം', q.get('p')||'', q.get('d')||'');
+if (id) {
+  // ഉത്സവമോ ഫോട്ടോയോ ഉള്ള ക്ഷേത്രത്തിന് സ്വന്തം പേജുണ്ട്; അങ്ങോട്ട് പോകുന്നു
+  get('utsavam.json').then(s=>{const x=JSON.parse(s).find(x=>x.id===id && /^t\/temp-\d{3,}\.html$/.test(x.page)); if(x) location.replace(x.page)}).catch(()=>{});
+  get('temples.csv').then(s=>{const t=parse(s).find(x=>(x.id||'').toLowerCase()===id); if(!t) throw 0;
+    show(t.temple_ml||t.temple, [t.place,t.villege].filter(Boolean).join(', '), t.district)})
+    .catch(()=>$('none').textContent='ക്ഷേത്ര വിവരം കണ്ടെത്താനായില്ല.');
+}
 </script></body></html>
