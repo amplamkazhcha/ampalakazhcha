@@ -66,6 +66,7 @@ nav a{flex:none;color:#ffe29a;text-decoration:none;padding:5px 11px;border:1px s
 nav a[aria-current]{background:#ffc857;color:#3a0d00}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:#fff;border:1px solid #d9a441;border-radius:20px;padding:6px 12px;text-decoration:none;color:#7c1c05}
 .tn a,a.fl{color:inherit}
+.kala{background:#fff1d6;border-radius:10px;padding:6px 10px;margin:6px 0}.kala summary{font-weight:700;cursor:pointer}.kala ul{margin:6px 0 0;padding-left:18px;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -165,6 +166,7 @@ function card(f, ref){
     <div class="tn">${/^t\/(temp-\d{3,}|[0-9a-f]{10})\.html$/.test(f.page||"") ? `<a href="${f.page}">${esc(f.temple)} ›</a>` : esc(f.temple)}</div><div><a class="fl" href="?f=${encodeURIComponent(fkey(f))}">${esc(f.festival)}</a></div>
     <div class="sm">📍 ${esc([f.place,f.district].filter(Boolean).join(", "))}${d!=null?` · ${d.toFixed(1)} കി.മീ. (നേർദൂരം)`:""}</div>
     <div class="sm">📅 ${fmt(f.start)} – ${fmt(f.end)}</div>
+    ${f.programs?`<details class="kala"${params.get('f')?' open':''}><summary>🎭 കലാപരിപാടികൾ</summary><ul>${String(f.programs).split('\n').filter(Boolean).map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`:""}
     <div class="acts"><a href="${esc(route)}" target="_blank" rel="noopener">🚗 വഴി</a>
     ${ok?`<a href="${esc(f.notice)}" target="_blank" rel="noopener">📄 നോട്ടീസ്</a>`:""}
     <a href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">ഷെയർ</a></div>
