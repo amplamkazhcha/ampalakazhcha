@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ക്ഷേത്രം - അമ്പലക്കാഴ്ച</title>
+<title>ക്ഷേത്രം - ക്ഷേത്രോത്സവങ്ങൾ</title>
 <style>
 body{margin:0;background:#fff5ea;color:#2e1206;font-family:Manjari,"Noto Sans Malayalam",sans-serif;line-height:1.5}
 header{background:linear-gradient(135deg,#7c1c05,#e65c12);color:#fff;text-align:center;padding:16px;border-bottom:8px double #ffd766}
@@ -8,13 +8,13 @@ header a{color:#ffe29a;text-decoration:none}h1{margin:8px 0;font-size:1.5rem;ove
 main{max-width:560px;margin:auto;padding:12px}
 .go{display:block;text-align:center;background:#a62b0c;color:#fff;border-radius:24px;padding:12px;text-decoration:none;margin-top:12px}
 </style></head><body>
-<header><a href="./">‹ അമ്പലക്കാഴ്ച</a><h1 id="name"></h1><div id="where"></div></header>
+<header><a href="./">‹ ക്ഷേത്രോത്സവങ്ങൾ</a><h1 id="name"></h1><div id="where"></div></header>
 <main><p>ഈ ക്ഷേത്രത്തിലെ ഉത്സവ, പൂജ വിവരങ്ങൾ ഇനിയും ചേർത്തിട്ടില്ല.</p>
 <a class="go" id="map" target="_blank" rel="noopener">🚗 ക്ഷേത്രത്തിലേക്കുള്ള വഴി</a></main>
 <script>
 const q = new URLSearchParams(location.search), t = q.get('t')||'ക്ഷേത്രം', p = q.get('p')||'', d = q.get('d')||'';
 const where = [p,d].filter(Boolean).join(', ');
-document.title = t + ' - അമ്പലക്കാഴ്ച';
+document.title = t + ' - ക്ഷേത്രോത്സവങ്ങൾ';
 document.getElementById('name').textContent = '🛕 ' + t;
 document.getElementById('where').textContent = '📍 ' + where;
 document.getElementById('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t+', '+where);

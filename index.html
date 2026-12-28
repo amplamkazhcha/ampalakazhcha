@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a62b0c">
-<title>അമ്പലക്കാഴ്ച - ഉത്തര മലബാർ ഉത്സവങ്ങൾ</title>
+<title>ക്ഷേത്രോത്സവങ്ങൾ - ചായില്യം ഗ്രൂപ്പ്</title>
 <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--main:#a62b0c;--dark:#7c1c05;--kaavi:#e65c12;--gold:#ffc857;--bg:#fff5ea;--line:#f3c99a;--text:#2e1206;--muted:#80604f}
@@ -61,10 +61,15 @@ body::before{left:0}body::after{right:0}
 .news:hover span,.news:active span{animation-play-state:paused}
 @keyframes run{to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){.news .track{white-space:normal;padding:6px 10px}.track span{animation:none;padding:0}}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#5a1503}
+nav a{flex:none;color:#ffe29a;text-decoration:none;padding:5px 11px;border:1px solid #d9a441;border-radius:20px;font-size:.9rem}
+nav a[aria-current]{background:#ffc857;color:#3a0d00}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:#fff;border:1px solid #d9a441;border-radius:20px;padding:6px 12px;text-decoration:none;color:#7c1c05}
+.tn a,a.fl{color:inherit}
 </style>
 </head>
 <body>
-<header><div class="toran"></div><b>അമ്പലക്കാഴ്ച</b><span>ഉത്തര മലബാർ ക്ഷേത്രോത്സവങ്ങൾ</span><svg class="temple" viewBox="0 0 400 156" role="img" aria-label="കേരള ശൈലിയിലുള്ള ക്ഷേത്രവും നിലവിളക്കുകളും">
+<header><div class="toran"></div><b>ക്ഷേത്രോത്സവങ്ങൾ</b><span>കേരളത്തിലെ 14 ജില്ലകൾ</span><svg class="temple" viewBox="0 0 400 156" role="img" aria-label="കേരള ശൈലിയിലുള്ള ക്ഷേത്രവും നിലവിളക്കുകളും">
 <path d="M200 4l4 12q6 4 0 9v7h-8v-7q-6-5 0-9z" fill="#ffc857"/>
 <path d="M200 28L252 62q8 5 18 4v8H130v-8q10 1 18-4z" fill="#8f2a08" stroke="#ffc857" stroke-width="2"/>
 <path d="M148 74h104v18H148z" fill="#fbe3bd"/>
@@ -75,7 +80,8 @@ body::before{left:0}body::after{right:0}
 <path d="M96 150h208v6H96z" fill="#ffc857"/><circle cx="142" cy="66" r="2.6" fill="#ffe29a"/><circle cx="156" cy="66" r="2.6" fill="#ffe29a"/><circle cx="170" cy="66" r="2.6" fill="#ffe29a"/><circle cx="184" cy="66" r="2.6" fill="#ffe29a"/><circle cx="198" cy="66" r="2.6" fill="#ffe29a"/><circle cx="212" cy="66" r="2.6" fill="#ffe29a"/><circle cx="226" cy="66" r="2.6" fill="#ffe29a"/><circle cx="240" cy="66" r="2.6" fill="#ffe29a"/><circle cx="254" cy="66" r="2.6" fill="#ffe29a"/><circle cx="112" cy="108" r="2.6" fill="#ffe29a"/><circle cx="126" cy="108" r="2.6" fill="#ffe29a"/><circle cx="140" cy="108" r="2.6" fill="#ffe29a"/><circle cx="154" cy="108" r="2.6" fill="#ffe29a"/><circle cx="168" cy="108" r="2.6" fill="#ffe29a"/><circle cx="182" cy="108" r="2.6" fill="#ffe29a"/><circle cx="196" cy="108" r="2.6" fill="#ffe29a"/><circle cx="210" cy="108" r="2.6" fill="#ffe29a"/><circle cx="224" cy="108" r="2.6" fill="#ffe29a"/><circle cx="238" cy="108" r="2.6" fill="#ffe29a"/><circle cx="252" cy="108" r="2.6" fill="#ffe29a"/><circle cx="266" cy="108" r="2.6" fill="#ffe29a"/><circle cx="280" cy="108" r="2.6" fill="#ffe29a"/><g transform="translate(48 0)"><path d="M-13 150h26l-5-6h-16zM-3 144h6v-38h-6z" fill="#ffc857"/><path d="M-14 106q14 12 28 0zM-9 125h18v4H-9z" fill="#ffc857"/><path class="flame" d="M0 86q10 12 0 19q-10-7 0-19z" fill="#fff3a6"/></g><g transform="translate(352 0)"><path d="M-13 150h26l-5-6h-16zM-3 144h6v-38h-6z" fill="#ffc857"/><path d="M-14 106q14 12 28 0zM-9 125h18v4H-9z" fill="#ffc857"/><path class="flame" d="M0 86q10 12 0 19q-10-7 0-19z" fill="#fff3a6"/></g></svg></header>
 <div class="kasavu"></div>
 <div class="news" id="newsBar" hidden><b>📢 വാർത്ത</b><div class="track"><span id="ticker"></span></div></div>
-<main class="wrap">
+<nav id="nav" aria-label="പേജുകൾ"><a href="./">ഹോം</a><a href="?v=today">ഇന്ന്</a><a href="?v=week">ഈ ആഴ്ച</a><a href="?v=month">ഈ മാസം</a><a href="?v=districts">ജില്ലകൾ</a><a href="?v=calendar">കലണ്ടർ</a><a href="temples.html">ക്ഷേത്രങ്ങൾ</a></nav>
+<main class="wrap"><div id="page" hidden></div><div id="home">
   <section class="day" aria-live="polite">
     <button id="prev" aria-label="തലേ ദിവസം">‹</button>
     <div id="panchang"></div>
@@ -86,7 +92,7 @@ body::before{left:0}body::after{right:0}
 
   <h2>📍 അമ്പലത്തിനരികെ</h2>
   <div class="row"><button id="near">അടുത്തുള്ള ഉത്സവം</button>
-    <select id="dist" aria-label="ജില്ല"><option value="">എല്ലാ ജില്ലയും</option><option>കാസർഗോഡ്</option><option>കണ്ണൂർ</option><option>വയനാട്</option><option>കോഴിക്കോട്</option></select></div>
+    <select id="dist" aria-label="ജില്ല"><option value="">എല്ലാ ജില്ലയും</option><option>തിരുവനന്തപുരം</option><option>കൊല്ലം</option><option>പത്തനംതിട്ട</option><option>ആലപ്പുഴ</option><option>കോട്ടയം</option><option>ഇടുക്കി</option><option>എറണാകുളം</option><option>തൃശ്ശൂർ</option><option>പാലക്കാട്</option><option>മലപ്പുറം</option><option>കോഴിക്കോട്</option><option>വയനാട്</option><option>കണ്ണൂർ</option><option>കാസർഗോഡ്</option></select></div>
   <div class="row"><input id="q" type="search" placeholder="ക്ഷേത്രം / സ്ഥലം തിരയുക" aria-label="തിരയുക"></div>
   <div class="sm" id="msg"></div>
 
@@ -96,11 +102,11 @@ body::before{left:0}body::after{right:0}
   <p><a href="temples.html">🛕 ജില്ല തിരിച്ചുള്ള എല്ലാ ക്ഷേത്രങ്ങളും ›</a></p>
   <h2>മഹാക്ഷേത്രങ്ങൾ</h2><div class="temples" id="temples"></div>
   <p><a id="upload" href="#">⬆ ഉത്സവ നോട്ടീസ് അയക്കുക</a></p>
-</main>
+</div><div id="browse"></div></main>
 <div class="kasavu" style="margin-top:26px"></div>
-<footer style="margin-top:0">വിവരങ്ങൾ പൊതു നോട്ടീസുകളെ ആശ്രയിച്ചുള്ളതാണ്. പോകുന്നതിനു മുമ്പ് ക്ഷേത്ര കമ്മിറ്റിയോട് ഉറപ്പുവരുത്തുക.</footer>
+<footer style="margin-top:0">വിവരങ്ങൾ പൊതു നോട്ടീസുകളെ ആശ്രയിച്ചുള്ളതാണ്. പോകുന്നതിനു മുമ്പ് ക്ഷേത്ര കമ്മിറ്റിയോട് ഉറപ്പുവരുത്തുക.<br><b>ചായില്യം ഗ്രൂപ്പ്</b></footer>
 <script>
-const UPLOAD_URL = ""; // Apps Script web app URL
+const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwAiRQEZ_j2YDHcle1Kfp-8an5qxE5NZw3YzoVADgaN7WGGxvZw7ruMvVYrjddf23kAWA/exec"; // Apps Script web app URL
 const YM_RAW = "https://raw.githubusercontent.com/theyyamwiki/theyyam-calendar/main/year_mapping.csv";
 // ഓരോന്നിനും പിന്നീട് സ്വന്തം പേജ് വരുമ്പോൾ ഇവിടെ url ചേർക്കാം
 const TEMPLES = [["ഗുരുവായൂർ","തൃശ്ശൂർ"],["ശബരിമല","പത്തനംതിട്ട"],["ആറ്റുകാൽ","തിരുവനന്തപുരം"],["കൊട്ടിയൂർ","കണ്ണൂർ"],["തിരുനെല്ലി","വയനാട്"],["പറശ്ശിനിക്കടവ്","കണ്ണൂർ"],["തളിപ്പറമ്പ് രാജരാജേശ്വരം","കണ്ണൂർ"],["മധൂർ","കാസർഗോഡ്"]];
@@ -153,10 +159,10 @@ function card(f, ref){
   const thumb = ok && img ? `<button class="thumb" data-img="${esc(id?img.replace('w400','w1600'):img)}" data-full="${esc(f.notice)}" aria-label="നോട്ടീസ് കാണുക"><img src="${esc(img)}" alt="നോട്ടീസ്" loading="lazy" onerror="this.parentNode.remove()"></button>` : "";
   const d = km(f);
   const route = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(isFinite(parseFloat(f.lat))&&isFinite(parseFloat(f.lng)) ? f.lat+","+f.lng : [f.temple,f.place,f.district].join(", "));
-  const share = `🪔 ${f.festival}\n${f.temple}, ${f.district}\n📅 ${fmt(f.start)} - ${fmt(f.end)}\n${location.href.split('#')[0]}`;
+  const share = `🪔 ${f.festival}\n${f.temple}, ${f.district}\n📅 ${fmt(f.start)} - ${fmt(f.end)}\n${location.origin+location.pathname}?f=${encodeURIComponent(fkey(f))}`;
   return `<article class="card ${live?'live':''}"><div class="info">
     <span class="tag">${tag}</span>
-    <div class="tn">${/^t\/[0-9a-f]{10}\.html$/.test(f.page||"") ? `<a href="${f.page}">${esc(f.temple)} ›</a>` : esc(f.temple)}</div><div>${esc(f.festival)}</div>
+    <div class="tn">${/^t\/(temp-\d{3,}|[0-9a-f]{10})\.html$/.test(f.page||"") ? `<a href="${f.page}">${esc(f.temple)} ›</a>` : esc(f.temple)}</div><div><a class="fl" href="?f=${encodeURIComponent(fkey(f))}">${esc(f.festival)}</a></div>
     <div class="sm">📍 ${esc([f.place,f.district].filter(Boolean).join(", "))}${d!=null?` · ${d.toFixed(1)} കി.മീ. (നേർദൂരം)`:""}</div>
     <div class="sm">📅 ${fmt(f.start)} – ${fmt(f.end)}</div>
     <div class="acts"><a href="${esc(route)}" target="_blank" rel="noopener">🚗 വഴി</a>
@@ -179,6 +185,47 @@ function ticker(){
   $('ticker').style.animationDuration = Math.max(20, s.length/5)+"s";
 }
 
+// ---- ഉപപേജുകൾ: ?d=ജില്ല, ?v=today/week/month, ?m=2027-01, ?k=മലയാളമാസം, ?c=വിഭാഗം, ?f=ഉത്സവം ----
+const fkey = f => (f.id || f.temple) + '~' + f.start;
+const CATS = [['തെയ്യം / കളിയാട്ടം',/തെയ്യം|തിറ|കളിയാട്ട|തിരുവപ്പന/],['പൂരം / വേല',/പൂരം|വേല|കുമ്മാട്ടി/],['താലപ്പൊലി',/താലപ്പൊലി/],['പൊങ്കാല',/പൊങ്കാല/],['ആറാട്ട് / കൊടിയേറ്റ്',/ആറാട്ട്|കൊടിയേറ്റ/]];
+const params = new URLSearchParams(location.search);
+const monthName = m => new Date(m+'-15T12:00:00+05:30').toLocaleDateString('ml-IN',{timeZone:'Asia/Kolkata',month:'long',year:'numeric'});
+const chip = (q,text,n) => `<a href="?${q}=${encodeURIComponent(text[0])}">${esc(text[1])}${n?` (${n})`:''}</a>`;
+
+function route(){
+  const t = today(), next = data.filter(f=>f.end>=t).sort((a,b)=>a.start.localeCompare(b.start));
+  const tally = key => next.reduce((o,f)=>{const k=key(f); if(k) o[k]=(o[k]||0)+1; return o},{});
+  const districts = [...$('dist').options].map(o=>o.value).filter(Boolean);
+  const byD = tally(f=>f.district), byM = tally(f=>f.start.slice(0,7)), byK = tally(f=>(ym[f.start]||{}).kolla_month_mal);
+  const chips = a => `<div class="chips">${a.join('')||'<span class="sm">വിവരമില്ല.</span>'}</div>`;
+  const dChips = () => chips(districts.map(d=>chip('d',[d,d],byD[d])));
+  const calendar = () => '<h2>മാസം തിരിച്ച്</h2>' + chips(Object.keys(byM).sort().map(m=>chip('m',[m,monthName(m)],byM[m])))
+    + (Object.keys(byK).length ? '<h2>മലയാള മാസം</h2>' + chips(Object.keys(byK).map(k=>chip('k',[k,k],byK[k]))) : '');
+  const cats = () => '<h2>വിഭാഗങ്ങൾ</h2>' + chips(CATS.map(([n,re])=>chip('c',[n,n],next.filter(f=>re.test(f.festival)).length)));
+  const list = a => a.map(f=>card(f,t)).join('') || '<p class="sm">ഇപ്പോൾ വിവരം ചേർത്തിട്ടില്ല.</p>';
+  const v = params.get('v'), d = params.get('d'), m = params.get('m'), k = params.get('k'), c = params.get('c'), fk = params.get('f');
+  let title = '', body = '';
+  if (d) { title = d+' ജില്ലയിലെ ഉത്സവങ്ങൾ'; body = list(next.filter(f=>f.district===d)) + '<h2>മറ്റു ജില്ലകൾ</h2>' + dChips(); }
+  else if (v==='today') { title = 'ഇന്നത്തെ ഉത്സവങ്ങൾ'; body = list(next.filter(f=>f.start<=t)); }
+  else if (v==='week') { title = 'ഈ ആഴ്ചയിലെ ഉത്സവങ്ങൾ'; body = list(next.filter(f=>f.start<=add(t,6))); }
+  else if (v==='month' || m) { const mm = m || t.slice(0,7); title = monthName(/^\d{4}-\d\d$/.test(mm)?mm:t.slice(0,7)) + ' ഉത്സവങ്ങൾ'; body = list(data.filter(f=>f.start.slice(0,7)<=mm && f.end.slice(0,7)>=mm).sort((a,b)=>a.start.localeCompare(b.start))) + calendar(); }
+  else if (k) { title = k+' മാസത്തിലെ ഉത്സവങ്ങൾ'; body = list(next.filter(f=>(ym[f.start]||{}).kolla_month_mal===k)); }
+  else if (c) { const cat = CATS.find(x=>x[0]===c); title = c; body = list(cat ? next.filter(f=>cat[1].test(f.festival)) : []); }
+  else if (v==='districts') { title = 'ജില്ലകൾ'; body = dChips(); }
+  else if (v==='calendar') { title = 'ഉത്സവ കലണ്ടർ'; body = calendar(); }
+  else if (fk) {
+    const f = data.find(x=>fkey(x)===fk);
+    if (f) { title = f.festival; body = card(f,t) + `<h2>${esc(f.district)} ജില്ലയിൽ വരുന്നവ</h2>` + list(next.filter(x=>x.district===f.district && x!==f).slice(0,5)); }
+    else { title = 'ഉത്സവം കണ്ടെത്താനായില്ല'; body = '<p><a href="./">ഹോം പേജിലേക്ക്</a></p>'; }
+  }
+  const sub = !!title;
+  $('home').hidden = sub; $('page').hidden = !sub;
+  $('page').innerHTML = sub ? `<h2>${esc(title)}</h2>${body}` : '';
+  $('browse').innerHTML = sub ? '' : cats() + '<h2>ജില്ലകൾ</h2>' + dChips() + calendar();
+  if (sub) document.title = title + ' - ക്ഷേത്രോത്സവങ്ങൾ';
+  document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === (location.search || './')));
+}
+
 function render(){
   ticker();
   panchang();
@@ -190,6 +237,7 @@ function render(){
   show('today', list.filter(f=>f.start<=sel&&f.end>=sel).sort(near), "ഈ ദിവസം ഉത്സവ വിവരം ചേർത്തിട്ടില്ല.");
   show('upcoming', list.filter(f=>f.start>sel).sort((a,b)=>near(a,b)||a.start.localeCompare(b.start)), "വിവരമില്ല.");
   show('past', list.filter(f=>f.end<sel).sort((a,b)=>b.end.localeCompare(a.end)), "വിവരമില്ല.");
+  route();
 }
 
 $('prev').onclick = () => { sel = add(sel,-1); render(); };
