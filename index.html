@@ -152,7 +152,7 @@ header,header.img{background:#b22a08;padding:0}
 
   <h2>അമ്പലത്തിനരികെ</h2>
   <div class="row"><button id="near">അടുത്തുള്ള ഉത്സവം</button>
-    <select id="dist" aria-label="ജില്ല"><option value="">എല്ലാ ജില്ലയും</option><optgroup label="ഉത്തര മലബാർ"><option selected>കണ്ണൂർ</option><option>കാസർഗോഡ്</option><option>കോഴിക്കോട്</option><option>വയനാട്</option></optgroup><optgroup label="മറ്റു ജില്ലകൾ"><option>മലപ്പുറം</option><option>പാലക്കാട്</option><option>തൃശ്ശൂർ</option><option>എറണാകുളം</option><option>ഇടുക്കി</option><option>കോട്ടയം</option><option>ആലപ്പുഴ</option><option>പത്തനംതിട്ട</option><option>കൊല്ലം</option><option>തിരുവനന്തപുരം</option></optgroup></select></div>
+    <select id="dist" aria-label="ജില്ല"><option value="">എല്ലാ ജില്ലയും</option><optgroup label="ഉത്തര മലബാർ"><option selected>കണ്ണൂർ</option><option>കാസർഗോഡ്</option><option>കോഴിക്കോട്</option><option>വയനാട്</option></optgroup><optgroup label="മറ്റു ജില്ലകൾ"><option>പാലക്കാട്</option><option>തൃശ്ശൂർ</option></optgroup></select></div>
   <div class="row"><input id="q" type="search" placeholder="ക്ഷേത്രം / സ്ഥലം തിരയുക" aria-label="തിരയുക"></div>
   <div class="sm" id="msg"></div>
 
@@ -236,6 +236,8 @@ new MutationObserver(() => document.querySelectorAll('.pj:not([data-ok])').forEa
 const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwAiRQEZ_j2YDHcle1Kfp-8an5qxE5NZw3YzoVADgaN7WGGxvZw7ruMvVYrjddf23kAWA/exec"; // Apps Script web app URL
 const YM_RAW = "https://raw.githubusercontent.com/theyyamwiki/theyyam-calendar/main/year_mapping.csv";
 // ഓരോന്നിനും പിന്നീട് സ്വന്തം പേജ് വരുമ്പോൾ ഇവിടെ url ചേർക്കാം
+// തൽക്കാലം ഈ ജില്ലകൾ മാത്രം. ബാക്കി തിരികെ വേണമെങ്കിൽ ഇവിടെ ചേർക്കുക
+const ACTIVE = ['കണ്ണൂർ','കാസർഗോഡ്','കോഴിക്കോട്','വയനാട്','പാലക്കാട്','തൃശ്ശൂർ'];
 const TEMPLES = [["ഗുരുവായൂർ","തൃശ്ശൂർ"],["ശബരിമല","പത്തനംതിട്ട"],["ആറ്റുകാൽ","തിരുവനന്തപുരം"],["കൊട്ടിയൂർ","കണ്ണൂർ"],["തിരുനെല്ലി","വയനാട്"],["പറശ്ശിനിക്കടവ്","കണ്ണൂർ"],["തളിപ്പറമ്പ് രാജരാജേശ്വരം","കണ്ണൂർ"],["മധൂർ","കാസർഗോഡ്"]];
 
 const $ = id => document.getElementById(id);
@@ -401,7 +403,7 @@ document.addEventListener('click', e => {
   o.innerHTML = `<img src="${esc(t.dataset.img)}" alt="നോട്ടീസ്">${/^https:/.test(t.dataset.full)?`<a href="${esc(t.dataset.full)}" target="_blank" rel="noopener">മുഴുവൻ നോട്ടീസ് തുറക്കുക</a>`:""}<button>✕ അടയ്ക്കുക</button>`;
   document.body.append(o);
 });
-$('temples').innerHTML = TEMPLES.map(([n,d]) => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n+" ക്ഷേത്രം, "+d)}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-temple"/></svg>${n}<small>${d}</small></a>`).join('');
+$('temples').innerHTML = TEMPLES.filter(t => ACTIVE.includes(t[1])).map(([n,d]) => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n+" ക്ഷേത്രം, "+d)}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-temple"/></svg>${n}<small>${d}</small></a>`).join('');
 if (UPLOAD_URL) { $('barUp').href = UPLOAD_URL; $('upload').href = UPLOAD_URL; $('volunteer').href = UPLOAD_URL + "?page=volunteer"; }
 else $('volunteer').hidden = true;
 if (!UPLOAD_URL) $('upload').onclick = e => { e.preventDefault(); alert("അപ്‌ലോഡ് ഫോം ഇനിയും ബന്ധിപ്പിച്ചിട്ടില്ല"); };
@@ -423,7 +425,7 @@ get('year_mapping.csv').then(csvText).catch(() => get(YM_RAW).then(csvText))
 const sampleNotice = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="#e65c12"/><text x="150" y="200" font-size="36" text-anchor="middle" fill="#fff">SAMPLE</text></svg>');
 const sample = () => [["മാതൃകാ ക്ഷേത്രം 1","താലപ്പൊലി മഹോത്സവം","കണ്ണൂർ",-1,2,sampleNotice],["മാതൃകാ ക്ഷേത്രം 2","തിറ മഹോത്സവം","കോഴിക്കോട്",8,10,""],["മാതൃകാ ക്ഷേത്രം 3","ആറാട്ട് ഉത്സവം","കാസർഗോഡ്",-20,-15,""]]
   .map(([temple,festival,district,a,b,notice]) => ({temple,festival,district,place:"സ്ഥലം",start:add(today(),a),end:add(today(),b),notice}));
-get('utsavam.json').then(JSON.parse).then(j => { news = j.filter(x=>x.news).map(x=>x.news); data = j.filter(x=>x.temple); render(); })
+get('utsavam.json').then(JSON.parse).then(j => { news = j.filter(x=>x.news).map(x=>x.news); data = j.filter(x=>x.temple && (!x.district || ACTIVE.includes(x.district))); render(); })
   .catch(() => { data = sample(); news = ["ഇതൊരു മാതൃകാ വാർത്തയാണ്"]; $('note').textContent = "ടെസ്റ്റ് മോഡ്: ഉത്സവ വിവരങ്ങൾ സാങ്കൽപ്പികമാണ്."; $('note').hidden = false; render(); });
 render();
 </script>

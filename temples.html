@@ -15,13 +15,15 @@ body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20
 <header><a href="./">‹ ക്ഷേത്രോത്സവം</a><h1>🛕 ക്ഷേത്രങ്ങൾ</h1></header>
 <main>
 <input id="q" type="search" placeholder="ക്ഷേത്രം / സ്ഥലം തിരയുക" aria-label="തിരയുക">
-<select id="d" aria-label="ജില്ല"><optgroup label="ഉത്തര മലബാർ"><option selected>കണ്ണൂർ</option><option>കാസർഗോഡ്</option><option>കോഴിക്കോട്</option><option>വയനാട്</option></optgroup><optgroup label="മറ്റു ജില്ലകൾ"><option>മലപ്പുറം</option><option>പാലക്കാട്</option><option>തൃശ്ശൂർ</option><option>എറണാകുളം</option><option>ഇടുക്കി</option><option>കോട്ടയം</option><option>ആലപ്പുഴ</option><option>പത്തനംതിട്ട</option><option>കൊല്ലം</option><option>തിരുവനന്തപുരം</option></optgroup><option value="">എല്ലാ ജില്ലകളും</option></select>
+<select id="d" aria-label="ജില്ല"><optgroup label="ഉത്തര മലബാർ"><option selected>കണ്ണൂർ</option><option>കാസർഗോഡ്</option><option>കോഴിക്കോട്</option><option>വയനാട്</option></optgroup><optgroup label="മറ്റു ജില്ലകൾ"><option>പാലക്കാട്</option><option>തൃശ്ശൂർ</option></optgroup><option value="">എല്ലാ ജില്ലകളും</option></select>
 <div id="n">ലോഡ് ചെയ്യുന്നു...</div><div id="list"></div>
 </main>
 <p style="text-align:center;font-size:.75rem;color:#7a4a30;padding:8px 12px">ക്ഷേത്ര വിവരങ്ങളിൽ ഒരു ഭാഗം: <a href="https://keralatemple.org/sources/">KeralaTemple.org</a>, © OpenStreetMap contributors (ODbL)</p>
 <script>
 const $ = id => document.getElementById(id);
 const hours = v => String(v||'').replace(/Mo-Su/g,'ദിവസവും').replace(/\bPH\b/g,'പൊതു അവധി').replace(/\b(off|closed)\b/g,'അടവ്');
+// തൽക്കാലം ഈ ജില്ലകൾ മാത്രം. ബാക്കി തിരികെ വേണമെങ്കിൽ ഇവിടെ ചേർക്കുക
+const ACTIVE = ['കണ്ണൂർ','കാസർഗോഡ്','കോഴിക്കോട്','വയനാട്','പാലക്കാട്','തൃശ്ശൂർ'];
 let data = [], pages = {};
 function parse(s){
   const rows=[]; let row=[], v='', q=false;
@@ -55,7 +57,7 @@ function render(){
 }
 $('q').oninput=$('d').onchange=render;
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()});
-get('temples.csv').then(s=>{data=parse(s);if(!data.length)throw 0;render()}).catch(()=>$('n').textContent='ലിസ്റ്റ് ലോഡ് ചെയ്യാനായില്ല.');
+get('temples.csv').then(s=>{data=parse(s).filter(t=>!t.district||ACTIVE.includes(t.district));if(!data.length)throw 0;render()}).catch(()=>$('n').textContent='ലിസ്റ്റ് ലോഡ് ചെയ്യാനായില്ല.');
 // പ്രത്യേക പേജ് ഉള്ള ക്ഷേത്രങ്ങൾ (utsavam.json-ൽ നിന്ന്)
 get('utsavam.json').then(s=>{JSON.parse(s).forEach(x=>{if(x.id&&/^t\/temp-\d{3,}\.html$/.test(x.page))pages[x.id]=x.page});if(data.length)render()}).catch(()=>{});
 </script></body></html>
