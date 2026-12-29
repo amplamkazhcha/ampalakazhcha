@@ -1,12 +1,12 @@
 // പരിപാടി പട്ടികയിൽ തൊട്ടാൽ: സ്ക്രോൾ ഇല്ലാതെ എല്ലാ ദിവസവും ഒരു പോപ്പ്-അപ്പിൽ
 (() => {
   const css = document.createElement('style');
-  css.textContent = `.pj-full{display:block;width:100%;font:inherit;font-weight:700;border:0;background:#ffdf9e;color:#6b1500;padding:9px;cursor:pointer}
+  css.textContent = `.pj-full{display:block;width:100%;font:inherit;font-weight:700;border:0;background:#ffdf9e;color:#8f2405;padding:9px;cursor:pointer}
 #pj-pop{position:fixed;inset:0;z-index:1000;background:#1a0402e6;overflow:auto;padding:10px;overscroll-behavior:contain}
 #pj-pop .pj{max-width:600px;margin:0 auto}
 #pj-pop .pj-view{max-height:none!important;height:auto!important;overflow:visible!important}
-#pj-pop .pj-day h4{margin:0;padding:10px;background:#8a1c1c;color:#ffe9a8;text-align:center}
-#pj-pop .pj-close{position:sticky;top:0;z-index:1;display:block;margin:0 0 8px auto;font:inherit;border:1px solid #d6a63e;border-radius:20px;background:#fff;color:#8a1c1c;padding:8px 16px}`;
+#pj-pop .pj-day h4{margin:0;padding:10px;background:#b8300a;color:#ffe9a8;text-align:center}
+#pj-pop .pj-close{position:sticky;top:0;z-index:1;display:block;margin:0 0 8px auto;font:inherit;border:1px solid #d6a63e;border-radius:20px;background:#fff;color:#b8300a;padding:8px 16px}`;
   document.head.append(css);
 
   function open(box) {
