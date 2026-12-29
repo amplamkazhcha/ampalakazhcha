@@ -167,7 +167,7 @@ header,header.img{background:#b22a08;padding:0}
   <a id="volunteer" href="#" target="_blank" rel="noopener"><b><svg class="ico" aria-hidden="true"><use href="#i-lamp"/></svg> വളണ്ടിയർ ആകൂ</b><span>നിങ്ങളുടെ ക്ഷേത്രത്തിലെ ഉത്സവ വിവരങ്ങൾ നൽകാൻ സഹായിക്കൂ ›</span></a>
 </div><div id="browse"></div></main>
 <div class="kasavu" style="margin-top:26px"></div>
-<footer style="margin-top:0">വിവരങ്ങൾ പൊതു നോട്ടീസുകളെ ആശ്രയിച്ചുള്ളതാണ്. പോകുന്നതിനു മുമ്പ് ക്ഷേത്ര കമ്മിറ്റിയോട് ഉറപ്പുവരുത്തുക.<br><b>ചായില്യം ഗ്രൂപ്പ്</b></footer>
+<footer style="margin-top:0">വിവരങ്ങൾ പൊതു നോട്ടീസുകളെ ആശ്രയിച്ചുള്ളതാണ്. പോകുന്നതിനു മുമ്പ് ക്ഷേത്ര കമ്മിറ്റിയോട് ഉറപ്പുവരുത്തുക.<br><b>ചായില്യം ഗ്രൂപ്പ്</b><div id="visits" hidden style="margin-top:8px;font-weight:700"></div></footer>
 <div id="bar"><a href="./"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>ഹോം</a><a href="?v=today"><svg class="ico" aria-hidden="true"><use href="#i-lamp"/></svg>ഇന്ന്</a><a href="temples.html"><svg class="ico" aria-hidden="true"><use href="#i-temple"/></svg>ക്ഷേത്രങ്ങൾ</a><a id="barUp" href="#"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>നോട്ടീസ്</a></div>
 <script>
 // ചടങ്ങുകൾ - കലാപരിപാടികൾ: ക്ഷേത്ര പേജിലെ അതേ പട്ടിക
@@ -453,5 +453,20 @@ get('utsavam.json').then(JSON.parse).then(j => { news = j.filter(x=>x.news).map(
 render();
 </script>
 <script src="popup.js"></script>
+<script>
+// വിസിറ്റർ കൗണ്ടർ: ഒരു സന്ദർശനം ഒരിക്കൽ മാത്രം എണ്ണും
+(function(){
+  var url = 'https://script.google.com/macros/s/AKfycbwAiRQEZ_j2YDHcle1Kfp-8an5qxE5NZw3YzoVADgaN7WGGxvZw7ruMvVYrjddf23kAWA/exec?api=visit';
+  var seen = false;
+  try { seen = sessionStorage.getItem('counted'); } catch (e) {}
+  fetch(url + (seen ? '' : '&add=1')).then(function(r){ return r.json(); }).then(function(m){
+    if (!m.n) return;
+    try { sessionStorage.setItem('counted', '1'); } catch (e) {}
+    var box = document.getElementById('visits');
+    box.textContent = '👁 സന്ദർശകർ: ' + m.n.toLocaleString('en-IN');
+    box.hidden = false;
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
