@@ -228,6 +228,19 @@ body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20
 <script>
 // ചടങ്ങുകൾ - കലാപരിപാടികൾ: ക്ഷേത്ര പേജിലെ അതേ പട്ടിക
 function isArt_(n){ return !/തിരുനൃത്തം|തിടമ്പ്|പൂജ|ഹോമം|എഴുന്നള്ള/.test(n) && /ഗാനമേള|കലാ|നൃത്ത|നാടകം|സംഗീത|ഗാനം|തിരുവാതിര|ഒപ്പന|കോൽക്കളി|ഫ്യൂഷൻ|കോമഡി|കഥാപ്രസംഗം|വിൽപ്പാട്ട്|വിൽപാട്ട്|തുള്ളൽ|കഥകളി|മോഹിനിയാട്ടം|ഭരതനാട്യം|ഡാൻസ്|തായമ്പക|മിമിക്സ്|ഭജൻസ്/.test(n); }
+// ഒരു വരിയിൽ ചടങ്ങും കലാപരിപാടിയും ഉണ്ടെങ്കിൽ രണ്ട് കോളത്തിലാക്കുന്നു: [ചടങ്ങ്, കല]
+function split_(x) {
+  const ritual = [], art = [];
+  // ബ്രാക്കറ്റിനുള്ളിലെ കോമയിൽ മുറിക്കില്ല
+  x.name.split(/,(?![^()]*\))/).map(s => s.trim()).filter(Boolean).forEach(s => {
+    let isArt = x.art;
+    if (/തിരുനൃത്തം|തിടമ്പ്/.test(s)) isArt = false;
+    else if (/ഗാനമേള|കലാപരിപാടി|നൃത്ത|നാടകം|സംഗീത|തിരുവാതിര|ഒപ്പന|കോൽക്കളി|ഫ്യൂഷൻ|കോമഡി|കഥാപ്രസംഗം|വിൽപ്പാട്ട്|വിൽപാട്ട്|വിൽക്കലാമേള|തുള്ളൽ|കഥകളി|മോഹിനിയാട്ടം|ഭരതനാട്യം|ഡാൻസ്|തായമ്പക|മിമിക്സ്|ഭജൻസ്/.test(s)) isArt = true;
+    else if (/ദീപാരാധന|നിറമാല|ചുറ്റുവിളക്ക്|ചന്ദനച്ചാർത്ത്|പൂജ|ഹോമം|അഭിഷേക|അർച്ചന|എഴുന്നള്ള|പള്ളിയുണർത്ത|നിർമ്മാല്യ|ശീവേലി|കൊടിയേറ്റ|ആറാട്ട്|പാരായണം|ദർശനം/.test(s)) isArt = false;
+    (isArt ? art : ritual).push(s);
+  });
+  return [ritual.join(', '), art.join(', ')];
+}
 function programBox_(f,h){
   const lines = String(f.programs||'').replace(/അന്ന\s*ദാനം/g,'പ്രസാദ ഊട്ട്').split('\n').map(x=>x.trim()).filter(Boolean);
   if (!lines.length) return '';
@@ -252,7 +265,7 @@ function programBox_(f,h){
   return '<div class="pj"><div class="pj-head">ക്ഷേത്ര ചടങ്ങുകൾ - കലാപരിപാടികൾ</div><div class="pj-tabs" role="tablist">' +
     days.map(d=>'<button type="button" role="tab" data-d="'+d.iso+'">'+h(d.label)+(d.date?'<small>'+d.date+'</small>':'')+'</button>').join('') + '</div>' +
     days.map(d=>'<div class="pj-day" hidden><div class="pj-cols"><b>സമയം</b><b>ക്ഷേത്ര ചടങ്ങുകൾ</b><b>കലാപരിപാടികൾ</b></div><div class="pj-view" tabindex="0"><ul>' +
-      (d.items.length ? d.items.map((x,i)=>'<li class="pj-row'+(i%2?' alt':'')+'"><b>'+(h(x.time)||'–')+'</b><span>'+(x.art?'':h(x.name))+'</span><span>'+(x.art?h(x.name):'')+'</span></li>').join('') : '<li>ഈ ദിവസത്തെ പരിപാടി ചേർത്തിട്ടില്ല</li>') +
+      (d.items.length ? d.items.map((x,i)=>'<li class="pj-row'+(i%2?' alt':'')+'"><b>'+(h(x.time)||'–')+'</b>'+split_(x).map(v=>'<span>'+h(v)+'</span>').join('')+'</li>').join('') : '<li>ഈ ദിവസത്തെ പരിപാടി ചേർത്തിട്ടില്ല</li>') +
       '</ul></div></div>').join('') + '</div>';
 }
 function pjInit(box){
