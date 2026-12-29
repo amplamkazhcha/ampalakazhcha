@@ -110,9 +110,71 @@ header{background:var(--dark);padding:20px 12px 16px}
 header b{font-size:2.6rem;line-height:1.3;color:#f3d27a;text-shadow:none}header span{display:block;color:#e9d6a8;font-size:1rem}
 .kasavu{background:var(--gold)}
 header h1{margin:0}header h1 img{display:block;width:88%;max-width:460px;height:auto;margin:auto}
+/* ക്ഷേത്ര പശ്ചാത്തലം */
+body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22%23a9761a%22%20stroke-opacity%3D%22.17%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M36%208q10%2018%2028%2028q-18%2010-28%2028q-10-18-28-28q18-10%2028-28z%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%220%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2272%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2272%22%20r%3D%227%22/%3E%3C/svg%3E")}article,.card,.t{border:1.5px solid #d6a63e;box-shadow:0 3px 10px #3b060322}.t{border-left:5px solid #7a1f0c}h1,h2,h3{text-wrap:balance}footer{background:#3b0603;color:#e9d6a8}main h2{text-shadow:0 1px 0 #fff}.day,.card{background-color:#fffdf7}
+.pnh{font-size:.85rem;font-weight:700;color:#7a1f0c;border-bottom:1px solid #d6a63e;display:inline-block;padding:0 8px 2px;margin-bottom:4px}
 </style>
 </head>
 <body>
+<!-- ശ്രീകോവിൽ തുറക്കുന്ന സ്വാഗത അനിമേഷൻ -->
+<style>
+#nada{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 45%,#5a1503,#1c0201 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;animation:nd-out .6s ease 3.4s forwards}
+.nd-roof{width:min(84vw,340px);display:block;margin-bottom:-14px}
+.nd-frame{position:relative;width:min(66vw,260px);aspect-ratio:3/4;border:9px solid #d6a63e;border-bottom-width:14px;border-radius:6px;box-shadow:0 0 0 3px #7c4a08,0 0 40px #e9a52b66;perspective:800px}
+.nd-in{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 60%,#fff3b0,#f0a21c 32%,#6b1a02 70%,#240400)}
+.nd-in svg{position:absolute;left:50%;bottom:6%;width:46%;transform:translateX(-50%)}
+.nd-fl{transform-box:fill-box;transform-origin:50% 100%;animation:nd-fl .5s ease-in-out infinite alternate}
+.nd-door{position:absolute;top:0;bottom:0;width:50%;background:radial-gradient(circle,#ffd766 0 3px,#8a5a0c 4px,transparent 5px) 0 0/33.3% 14.28%,linear-gradient(90deg,#4a1d08,#7a3512 50%,#4a1d08);border:2px solid #d6a63e;backface-visibility:hidden;animation:nd-l 2s cubic-bezier(.6,0,.3,1) .7s forwards}
+.nd-door.l{left:0;transform-origin:left}.nd-door.r{right:0;transform-origin:right;animation-name:nd-r}
+.nd-door::after{content:"";position:absolute;top:47%;width:16px;height:16px;border:3px solid #ffd766;border-radius:50%;right:8px}.nd-door.r::after{right:auto;left:8px}
+.nd-name{color:#f3d27a;font-size:2rem;font-weight:700;letter-spacing:1px;animation:nd-in 1s ease .9s both}
+.nd-conch{background:none;border:0;min-height:0;padding:0;color:#f3e2b8;font-size:.82rem;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.nd-conch svg{width:96px;overflow:visible}
+.nd-wave{fill:none;stroke:#f3d27a;stroke-width:2.5;stroke-linecap:round;opacity:0;animation:nd-wave 1.4s ease-out infinite}
+.nd-wave:nth-of-type(2){animation-delay:.35s}.nd-wave:nth-of-type(3){animation-delay:.7s}
+@keyframes nd-l{to{transform:rotateY(-112deg)}}@keyframes nd-r{to{transform:rotateY(112deg)}}
+@keyframes nd-fl{to{transform:scale(.8,1.2)}}@keyframes nd-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes nd-wave{20%{opacity:1}100%{opacity:0;transform:translateX(14px)}}
+@keyframes nd-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#nada{display:none}}
+</style>
+<div id="nada">
+<svg class="nd-roof" viewBox="0 0 340 100" aria-hidden="true"><path d="M170 2l7 16h-14z" fill="#ffd766"/><path d="M170 16L250 62q28 18 80 20v10H10V82q52-2 80-20z" fill="#8f2a08" stroke="#d6a63e" stroke-width="3"/><path d="M110 70h120M80 82h180" stroke="#d6a63e" stroke-width="2" stroke-dasharray="3 9"/></svg>
+<div class="nd-frame" aria-hidden="true"><div class="nd-in"><svg viewBox="0 0 80 120"><g class="nd-fl"><path d="M40 6q16 22 0 34q-16-12 0-34z" fill="#fff6c8"/><path d="M40 18q8 12 0 20q-8-8 0-20z" fill="#ff8a00"/></g><path d="M12 42h56q-6 14-24 15v30q14 3 16 18h8v9H12v-9h8q2-15 16-18V57q-18-1-24-15z" fill="#c8901a" stroke="#6b3d05" stroke-width="2"/></svg></div><div class="nd-door l"></div><div class="nd-door r"></div></div>
+<div class="nd-name">ഉത്സവം</div>
+<button type="button" class="nd-conch" id="ndSound" aria-label="ശംഖനാദം കേൾക്കുക">
+<svg viewBox="0 0 120 60"><path d="M6 34q6-4 14-6q6-18 30-20q28 0 34 20q-2 20-30 24q-22 2-30-10q-10 0-18-8z" fill="#fdf3dc" stroke="#d6a63e" stroke-width="2"/><path d="M30 28q16-14 34-4q8 10-4 16q-12 4-16-5q0-8 9-7" fill="none" stroke="#c4861f" stroke-width="2.5"/><path d="M58 46q14-4 20-18q-2 18-20 22z" fill="#f2a7a0"/><path class="nd-wave" d="M90 22q8 8 0 18"/><path class="nd-wave" d="M97 16q14 14 0 30"/><path class="nd-wave" d="M104 10q20 20 0 42"/></svg>
+🔊 ശംഖനാദം കേൾക്കാൻ തൊടുക</button>
+</div>
+<script>
+(function(){
+  var n = document.getElementById('nada'), seen = false;
+  // ഒരു സന്ദർശനത്തിൽ ഒരിക്കൽ, ഹോം പേജിൽ മാത്രം
+  try { seen = sessionStorage.getItem('nada'); sessionStorage.setItem('nada', '1'); } catch (e) {}
+  if (seen || location.search) { n.remove(); return; }
+  n.onclick = function(){ n.remove(); };
+  n.addEventListener('animationend', function(e){ if (e.target === n) n.remove(); });
+  // shankh.mp3 റിപ്പോയിൽ ഉണ്ടെങ്കിൽ അത്; ഇല്ലെങ്കിൽ കോഡ് ഉണ്ടാക്കുന്ന നാദം
+  function horn(){
+    var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    var c = new A(), g = c.createGain(), f = c.createBiquadFilter(), t = c.currentTime;
+    f.type = 'lowpass'; f.frequency.value = 1400;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .5); g.gain.setValueAtTime(.22, t + 1.9); g.gain.linearRampToValueAtTime(0, t + 2.8);
+    [1, 2, 3].forEach(function(k){
+      var o = c.createOscillator(), a = c.createGain(); o.type = k === 1 ? 'sawtooth' : 'sine';
+      o.frequency.setValueAtTime(285 * k, t); o.frequency.linearRampToValueAtTime(310 * k, t + .6);
+      a.gain.value = .6 / k; o.connect(a); a.connect(g); o.start(t); o.stop(t + 2.9);
+    });
+    g.connect(f); f.connect(c.destination);
+  }
+  document.getElementById('ndSound').onclick = function(e){
+    e.stopPropagation();
+    var a = new Audio('shankh.mp3'); a.play().catch(horn);
+    this.disabled = true;
+    n.style.animationDelay = '5.5s';
+  };
+})();
+</script>
 <svg xmlns="http://www.w3.org/2000/svg" hidden>
 <symbol id="i-temple" viewBox="0 0 24 24"><path d="M11 1h2v3h-2zM12 4l5 5H7zM5 10h14l2 3H3zM5 14h2v7H5zM17 14h2v7h-2zM9 21v-4a3 3 0 0 1 6 0v4zM3 21h18v2H3z"/></symbol>
 <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 2q4 5 0 8q-4-3 0-8zM4 11h16q-1 5-7 5v4h4v2H7v-2h4v-4q-6 0-7-5z"/></symbol>
@@ -128,7 +190,7 @@ header h1{margin:0}header h1 img{display:block;width:88%;max-width:460px;height:
 <main class="wrap"><div id="page" hidden></div><div id="home"><a id="theyyam" href="https://www.theyyamcalendar.in/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><b>തെയ്യം കലണ്ടർ</b><small>theyyamcalendar.in ›</small></a>
   <section class="day" aria-live="polite">
     <button id="prev" aria-label="തലേ ദിവസം">‹</button>
-    <div id="panchang"></div>
+    <div><div class="pnh">ഉത്തര മലബാർ പഞ്ചാംഗം പ്രകാരം</div><div id="panchang"></div></div>
     <button id="next" aria-label="അടുത്ത ദിവസം">›</button>
   </section>
   <div id="note" hidden></div>
@@ -136,7 +198,7 @@ header h1{margin:0}header h1 img{display:block;width:88%;max-width:460px;height:
 
   <h2>അമ്പലത്തിനരികെ</h2>
   <div class="row"><button id="near">അടുത്തുള്ള ഉത്സവം</button>
-    <select id="dist" aria-label="ജില്ല"><option value="">എല്ലാ ജില്ലയും</option><option>തിരുവനന്തപുരം</option><option>കൊല്ലം</option><option>പത്തനംതിട്ട</option><option>ആലപ്പുഴ</option><option>കോട്ടയം</option><option>ഇടുക്കി</option><option>എറണാകുളം</option><option>തൃശ്ശൂർ</option><option>പാലക്കാട്</option><option>മലപ്പുറം</option><option>കോഴിക്കോട്</option><option>വയനാട്</option><option>കണ്ണൂർ</option><option>കാസർഗോഡ്</option></select></div>
+    <select id="dist" aria-label="ജില്ല"><option value="">എല്ലാ ജില്ലയും</option><optgroup label="ഉത്തര മലബാർ"><option>കണ്ണൂർ</option><option>കാസർഗോഡ്</option><option>കോഴിക്കോട്</option><option>വയനാട്</option></optgroup><optgroup label="മറ്റു ജില്ലകൾ"><option>മലപ്പുറം</option><option>പാലക്കാട്</option><option>തൃശ്ശൂർ</option><option>എറണാകുളം</option><option>ഇടുക്കി</option><option>കോട്ടയം</option><option>ആലപ്പുഴ</option><option>പത്തനംതിട്ട</option><option>കൊല്ലം</option><option>തിരുവനന്തപുരം</option></optgroup></select></div>
   <div class="row"><input id="q" type="search" placeholder="ക്ഷേത്രം / സ്ഥലം തിരയുക" aria-label="തിരയുക"></div>
   <div class="sm" id="msg"></div>
 
@@ -217,7 +279,7 @@ function card(f, ref){
     <div class="sm"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> ${esc([f.place,f.district].filter(Boolean).join(", "))}${d!=null?` · ${d.toFixed(1)} കി.മീ. (നേർദൂരം)`:""}</div>
     <div class="sm"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg> ${fmt(f.start)} – ${fmt(f.end)}</div>
     ${f.by||f.ok?`<div class="sm">${esc([f.by&&"അപ്‌ലോഡ്: "+f.by, f.ok&&"അംഗീകരിച്ചത്: "+f.ok].filter(Boolean).join(" · "))}</div>`:""}
-    ${f.programs?`<details class="kala"${params.get('f')?' open':''}><summary>കലാപരിപാടികൾ</summary><ul>${String(f.programs).split('\n').filter(Boolean).map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`:""}
+    ${f.programs?`<details class="kala"${params.get('f')?' open':''}><summary>ക്ഷേത്ര ചടങ്ങുകൾ - കലാപരിപാടികൾ</summary><ul>${String(f.programs).replace(/അന്ന\s*ദാനം/g,'പ്രസാദ ഊട്ട്').split('\n').filter(Boolean).map(p=>`<li>${esc(p.replace(/\s*\|\s*(കല|ചടങ്ങ്)\s*$/,''))}</li>`).join('')}</ul></details>`:""}
     <div class="acts">${lv?`<a class="lv" href="${esc(lv)}" target="_blank" rel="noopener">🔴 ലൈവ്</a>`:""}<a href="${esc(route)}" target="_blank" rel="noopener">വഴി</a>
     ${ok?`<a href="${esc(f.notice)}" target="_blank" rel="noopener">📄 നോട്ടീസ്</a>`:""}
     <a href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">ഷെയർ</a></div>
