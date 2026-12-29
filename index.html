@@ -113,6 +113,18 @@ header h1{margin:0}header h1 img{display:block;width:88%;max-width:460px;height:
 /* ക്ഷേത്ര പശ്ചാത്തലം */
 body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22%23a9761a%22%20stroke-opacity%3D%22.17%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M36%208q10%2018%2028%2028q-18%2010-28%2028q-10-18-28-28q18-10%2028-28z%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%220%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2272%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2272%22%20r%3D%227%22/%3E%3C/svg%3E")}article,.card,.t{border:1.5px solid #d6a63e;box-shadow:0 3px 10px #3b060322}.t{border-left:5px solid #7a1f0c}h1,h2,h3{text-wrap:balance}footer{background:#3b0603;color:#e9d6a8}main h2{text-shadow:0 1px 0 #fff}.day,.card{background-color:#fffdf7}
 .pnh{font-size:.85rem;font-weight:700;color:#7a1f0c;border-bottom:1px solid #d6a63e;display:inline-block;padding:0 8px 2px;margin-bottom:4px}
+.pj{border:2px solid #8a1c1c;border-radius:10px;overflow:hidden;background:#fffdf7;color:#2e1206;margin:10px 0;text-align:center}.pj-head{background:#8a1c1c;color:#ffe9a8;padding:10px;font-weight:700}
+.pj-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#fff1d6}.pj-tabs button{flex:1 0 auto;font:inherit;border:1px solid #8a1c1c;border-radius:10px;background:#fff;color:#8a1c1c;padding:6px 10px;line-height:1.35}
+.pj-tabs button[aria-selected=true]{background:#8a1c1c;color:#ffe9a8}.pj-tabs small{display:block}.pj [hidden]{display:none!important}
+.pj-view{max-height:260px;overflow:hidden}.pj ul{list-style:none;margin:0;padding:0}.pj li{padding:10px;border-bottom:1px solid #e8d5b0}
+.pj-cols,.pj li.pj-row{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);text-align:left;overflow-wrap:anywhere}
+.pj-cols{background:#f7e2c0;font-size:.74rem;color:#5a1503}.pj-cols b{padding:6px 3px}.pj li.pj-row{padding:0;font-size:.9rem}.pj-row>*{padding:9px 5px}.pj-row>b{color:#8a1c1c}.pj-cols>*+*,.pj-row>*+*{border-left:1px solid #e8d5b0}
+.pj-cols>:nth-child(2){background:#ffdf9e;color:#6b1500}.pj-cols>:nth-child(3){background:#b5dcf7;color:#0b3c6e}
+.pj-row>:nth-child(1){background:#fffaf0}.pj-row>:nth-child(2){background:#fff1cf;color:#6b1500}.pj-row>:nth-child(3){background:#e6f4fd;color:#0b3c6e}
+.pj-row.alt>:nth-child(1){background:#f6ead2}.pj-row.alt>:nth-child(2){background:#ffe2a6}.pj-row.alt>:nth-child(3){background:#c9e6fa}
+.pj-run{animation:pj-up linear infinite}.pj-view:hover .pj-run,.pj-view:focus .pj-run,.pj-view:active .pj-run{animation-play-state:paused}@keyframes pj-up{to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.pj-view{overflow-y:auto}}
+.card{flex-wrap:wrap}.card>.pj{flex:1 0 100%;grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -198,7 +210,7 @@ body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20
 
   <h2>അമ്പലത്തിനരികെ</h2>
   <div class="row"><button id="near">അടുത്തുള്ള ഉത്സവം</button>
-    <select id="dist" aria-label="ജില്ല"><option value="">എല്ലാ ജില്ലയും</option><optgroup label="ഉത്തര മലബാർ"><option>കണ്ണൂർ</option><option>കാസർഗോഡ്</option><option>കോഴിക്കോട്</option><option>വയനാട്</option></optgroup><optgroup label="മറ്റു ജില്ലകൾ"><option>മലപ്പുറം</option><option>പാലക്കാട്</option><option>തൃശ്ശൂർ</option><option>എറണാകുളം</option><option>ഇടുക്കി</option><option>കോട്ടയം</option><option>ആലപ്പുഴ</option><option>പത്തനംതിട്ട</option><option>കൊല്ലം</option><option>തിരുവനന്തപുരം</option></optgroup></select></div>
+    <select id="dist" aria-label="ജില്ല"><option value="">എല്ലാ ജില്ലയും</option><optgroup label="ഉത്തര മലബാർ"><option selected>കണ്ണൂർ</option><option>കാസർഗോഡ്</option><option>കോഴിക്കോട്</option><option>വയനാട്</option></optgroup><optgroup label="മറ്റു ജില്ലകൾ"><option>മലപ്പുറം</option><option>പാലക്കാട്</option><option>തൃശ്ശൂർ</option><option>എറണാകുളം</option><option>ഇടുക്കി</option><option>കോട്ടയം</option><option>ആലപ്പുഴ</option><option>പത്തനംതിട്ട</option><option>കൊല്ലം</option><option>തിരുവനന്തപുരം</option></optgroup></select></div>
   <div class="row"><input id="q" type="search" placeholder="ക്ഷേത്രം / സ്ഥലം തിരയുക" aria-label="തിരയുക"></div>
   <div class="sm" id="msg"></div>
 
@@ -213,6 +225,58 @@ body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20
 <div class="kasavu" style="margin-top:26px"></div>
 <footer style="margin-top:0">വിവരങ്ങൾ പൊതു നോട്ടീസുകളെ ആശ്രയിച്ചുള്ളതാണ്. പോകുന്നതിനു മുമ്പ് ക്ഷേത്ര കമ്മിറ്റിയോട് ഉറപ്പുവരുത്തുക.<br><b>ചായില്യം ഗ്രൂപ്പ്</b></footer>
 <div id="bar"><a href="./"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>ഹോം</a><a href="?v=today"><svg class="ico" aria-hidden="true"><use href="#i-lamp"/></svg>ഇന്ന്</a><a href="temples.html"><svg class="ico" aria-hidden="true"><use href="#i-temple"/></svg>ക്ഷേത്രങ്ങൾ</a><a id="barUp" href="#"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>നോട്ടീസ്</a></div>
+<script>
+// ചടങ്ങുകൾ - കലാപരിപാടികൾ: ക്ഷേത്ര പേജിലെ അതേ പട്ടിക
+function isArt_(n){ return !/തിരുനൃത്തം|തിടമ്പ്|പൂജ|ഹോമം|എഴുന്നള്ള/.test(n) && /ഗാനമേള|കലാ|നൃത്ത|നാടകം|സംഗീത|ഗാനം|തിരുവാതിര|ഒപ്പന|കോൽക്കളി|ഫ്യൂഷൻ|കോമഡി|കഥാപ്രസംഗം|വിൽപ്പാട്ട്|വിൽപാട്ട്|തുള്ളൽ|കഥകളി|മോഹിനിയാട്ടം|ഭരതനാട്യം|ഡാൻസ്|തായമ്പക|മിമിക്സ്|ഭജൻസ്/.test(n); }
+function programBox_(f,h){
+  const lines = String(f.programs||'').replace(/അന്ന\s*ദാനം/g,'പ്രസാദ ഊട്ട്').split('\n').map(x=>x.trim()).filter(Boolean);
+  if (!lines.length) return '';
+  const byDay = {}, other = [], pad = n => ('0'+n).slice(-2);
+  lines.forEach(line => {
+    const p = line.split('|').map(x=>x.trim());
+    const tag = /^(കല|ചടങ്ങ്)$/.test(p[p.length-1]) ? p.pop() : '';
+    const art = n => tag ? tag==='കല' : isArt_(n);
+    const m = (p[0]||'').match(/^(\d{1,2})[-\/.](\d{1,2})([-\/.]\d{2,4})?$/);
+    if (!m) { const n = p.filter(Boolean).join(' · '); other.push({time:'',name:n,art:art(n)}); return; }
+    const key = pad(m[2])+'-'+pad(m[1]), name = p.slice(p.length>2?2:1).join(' · ');
+    (byDay[key]=byDay[key]||[]).push({time:p.length>2?p[1]:'',name,art:art(name)});
+  });
+  const days = [];
+  for (let t=Date.parse(f.start); t<=Date.parse(f.end) && days.length<45; t+=864e5) {
+    const iso = new Date(t).toISOString().slice(0,10), key = iso.slice(5);
+    days.push({iso, label:(days.length+1)+'-ാം ദിവസം', date:iso.slice(8)+'-'+iso.slice(5,7), items:byDay[key]||[]});
+    delete byDay[key];
+  }
+  Object.keys(byDay).sort().forEach(k => days.push({iso:'',label:k.slice(3)+'-'+k.slice(0,2),date:'',items:byDay[k]}));
+  if (other.length) days.push({iso:'',label:'മറ്റുള്ളവ',date:'',items:other});
+  return '<div class="pj"><div class="pj-head">ക്ഷേത്ര ചടങ്ങുകൾ - കലാപരിപാടികൾ</div><div class="pj-tabs" role="tablist">' +
+    days.map(d=>'<button type="button" role="tab" data-d="'+d.iso+'">'+h(d.label)+(d.date?'<small>'+d.date+'</small>':'')+'</button>').join('') + '</div>' +
+    days.map(d=>'<div class="pj-day" hidden><div class="pj-cols"><b>സമയം</b><b>ക്ഷേത്ര ചടങ്ങുകൾ</b><b>കലാപരിപാടികൾ</b></div><div class="pj-view" tabindex="0"><ul>' +
+      (d.items.length ? d.items.map((x,i)=>'<li class="pj-row'+(i%2?' alt':'')+'"><b>'+(h(x.time)||'–')+'</b><span>'+(x.art?'':h(x.name))+'</span><span>'+(x.art?h(x.name):'')+'</span></li>').join('') : '<li>ഈ ദിവസത്തെ പരിപാടി ചേർത്തിട്ടില്ല</li>') +
+      '</ul></div></div>').join('') + '</div>';
+}
+function pjInit(box){
+  box.dataset.ok = 1;
+  const b = box.querySelectorAll('.pj-tabs button'), days = box.querySelectorAll('.pj-day');
+  const show = n => {
+    days.forEach((d,i)=>{ d.hidden = i!==n; b[i].setAttribute('aria-selected', i===n); });
+    const view = days[n].querySelector('.pj-view'), ul = view.firstChild;
+    const run = () => {
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches || ul.dataset.run || !view.clientHeight || ul.scrollHeight<=view.clientHeight+2) return;
+      const count = ul.children.length;
+      view.style.height = view.clientHeight+'px';
+      [...ul.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden','true'); ul.append(c); });
+      ul.style.animationDuration = count*3+'s'; ul.classList.add('pj-run'); ul.dataset.run = 1;
+    };
+    new ResizeObserver(run).observe(view);
+  };
+  const today = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+  let first = 0;
+  b.forEach((x,i)=>{ x.onclick = () => show(i); if (x.dataset.d===today) first = i; });
+  show(first);
+}
+new MutationObserver(() => document.querySelectorAll('.pj:not([data-ok])').forEach(pjInit)).observe(document.body,{childList:true,subtree:true});
+</script>
 <script>
 const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwAiRQEZ_j2YDHcle1Kfp-8an5qxE5NZw3YzoVADgaN7WGGxvZw7ruMvVYrjddf23kAWA/exec"; // Apps Script web app URL
 const YM_RAW = "https://raw.githubusercontent.com/theyyamwiki/theyyam-calendar/main/year_mapping.csv";
@@ -279,11 +343,11 @@ function card(f, ref){
     <div class="sm"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> ${esc([f.place,f.district].filter(Boolean).join(", "))}${d!=null?` · ${d.toFixed(1)} കി.മീ. (നേർദൂരം)`:""}</div>
     <div class="sm"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg> ${fmt(f.start)} – ${fmt(f.end)}</div>
     ${f.by||f.ok?`<div class="sm">${esc([f.by&&"അപ്‌ലോഡ്: "+f.by, f.ok&&"അംഗീകരിച്ചത്: "+f.ok].filter(Boolean).join(" · "))}</div>`:""}
-    ${f.programs?`<details class="kala"${params.get('f')?' open':''}><summary>ക്ഷേത്ര ചടങ്ങുകൾ - കലാപരിപാടികൾ</summary><ul>${String(f.programs).replace(/അന്ന\s*ദാനം/g,'പ്രസാദ ഊട്ട്').split('\n').filter(Boolean).map(p=>`<li>${esc(p.replace(/\s*\|\s*(കല|ചടങ്ങ്)\s*$/,''))}</li>`).join('')}</ul></details>`:""}
+    
     <div class="acts">${lv?`<a class="lv" href="${esc(lv)}" target="_blank" rel="noopener">🔴 ലൈവ്</a>`:""}<a href="${esc(route)}" target="_blank" rel="noopener">വഴി</a>
     ${ok?`<a href="${esc(f.notice)}" target="_blank" rel="noopener">📄 നോട്ടീസ്</a>`:""}
     <a href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">ഷെയർ</a></div>
-  </div>${thumb || need}</article>`;
+  </div>${thumb || need}${f.programs?programBox_(f,esc):""}</article>`;
 }
 
 // ഷീറ്റിലെ വാർത്തകളും ഇന്ന് / നാളെ നടക്കുന്ന ഉത്സവങ്ങളും
@@ -318,7 +382,8 @@ function route(){
   const calendar = () => '<h2>മാസം തിരിച്ച്</h2>' + chips(Object.keys(byM).sort().map(m=>chip('m',[m,monthName(m)],byM[m])))
     + (Object.keys(byK).length ? '<h2>മലയാള മാസം</h2>' + chips(Object.keys(byK).map(k=>chip('k',[k,k],byK[k]))) : '');
   const cats = () => '<h2>വിഭാഗങ്ങൾ</h2>' + chips(CATS.map(([n,re])=>chip('c',[n,n],next.filter(f=>re.test(f.festival)).length)));
-  const list = a => a.map(f=>card(f,t)).join('') || '<p class="sm">ഇപ്പോൾ വിവരം ചേർത്തിട്ടില്ല.</p>';
+  const rank = f => { const i = districts.indexOf(f.district); return i<0 ? 99 : i; };
+  const list = a => [...a].sort((x,y)=>rank(x)-rank(y)).map(f=>card(f,t)).join('') || '<p class="sm">ഇപ്പോൾ വിവരം ചേർത്തിട്ടില്ല.</p>';
   const v = params.get('v'), d = params.get('d'), m = params.get('m'), k = params.get('k'), c = params.get('c'), fk = params.get('f');
   let title = '', body = '';
   if (d) { title = d+' ജില്ലയിലെ ഉത്സവങ്ങൾ'; body = list(next.filter(f=>f.district===d)) + '<h2>മറ്റു ജില്ലകൾ</h2>' + dChips(); }
