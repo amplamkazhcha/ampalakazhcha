@@ -130,7 +130,7 @@ body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20
 <body>
 <!-- ശ്രീകോവിൽ തുറക്കുന്ന സ്വാഗത അനിമേഷൻ -->
 <style>
-#nada{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 45%,#5a1503,#1c0201 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;animation:nd-out .6s ease 3.4s forwards}
+#nada{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 45%,#5a1503,#1c0201 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;animation:nd-out .6s ease 4.8s forwards}
 .nd-roof{width:min(84vw,340px);display:block;margin-bottom:-14px}
 .nd-frame{position:relative;width:min(66vw,260px);aspect-ratio:3/4;border:9px solid #d6a63e;border-bottom-width:14px;border-radius:6px;box-shadow:0 0 0 3px #7c4a08,0 0 40px #e9a52b66;perspective:800px}
 .nd-in{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 60%,#fff3b0,#f0a21c 32%,#6b1a02 70%,#240400)}
@@ -144,6 +144,7 @@ body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20
 .nd-conch svg{width:96px;overflow:visible}
 .nd-wave{fill:none;stroke:#f3d27a;stroke-width:2.5;stroke-linecap:round;opacity:0;animation:nd-wave 1.4s ease-out infinite}
 .nd-wave:nth-of-type(2){animation-delay:.35s}.nd-wave:nth-of-type(3){animation-delay:.7s}
+#nada.wait,#nada.wait .nd-door,#nada.wait .nd-name{animation-play-state:paused}#nada.wait .nd-name{opacity:1;animation:none}
 @keyframes nd-l{to{transform:rotateY(-112deg)}}@keyframes nd-r{to{transform:rotateY(112deg)}}
 @keyframes nd-fl{to{transform:scale(.8,1.2)}}@keyframes nd-in{from{opacity:0;transform:translateY(8px)}}
 @keyframes nd-wave{20%{opacity:1}100%{opacity:0;transform:translateX(14px)}}
@@ -160,31 +161,68 @@ body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20
 </div>
 <script>
 (function(){
-  var n = document.getElementById('nada'), seen = false;
+  var n = document.getElementById('nada'), seen = false, started = false, ctx;
   // ഒരു സന്ദർശനത്തിൽ ഒരിക്കൽ, ഹോം പേജിൽ മാത്രം
   try { seen = sessionStorage.getItem('nada'); sessionStorage.setItem('nada', '1'); } catch (e) {}
-  if (seen || location.search) { n.remove(); return; }
-  n.onclick = function(){ n.remove(); };
+  if (seen || location.search || matchMedia('(prefers-reduced-motion:reduce)').matches) { n.remove(); return; }
   n.addEventListener('animationend', function(e){ if (e.target === n) n.remove(); });
-  // shankh.mp3 റിപ്പോയിൽ ഉണ്ടെങ്കിൽ അത്; ഇല്ലെങ്കിൽ കോഡ് ഉണ്ടാക്കുന്ന നാദം
-  function horn(){
-    var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-    var c = new A(), g = c.createGain(), f = c.createBiquadFilter(), t = c.currentTime;
-    f.type = 'lowpass'; f.frequency.value = 1400;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .5); g.gain.setValueAtTime(.22, t + 1.9); g.gain.linearRampToValueAtTime(0, t + 2.8);
-    [1, 2, 3].forEach(function(k){
-      var o = c.createOscillator(), a = c.createGain(); o.type = k === 1 ? 'sawtooth' : 'sine';
-      o.frequency.setValueAtTime(285 * k, t); o.frequency.linearRampToValueAtTime(310 * k, t + .6);
-      a.gain.value = .6 / k; o.connect(a); a.connect(g); o.start(t); o.stop(t + 2.9);
-    });
-    g.connect(f); f.connect(c.destination);
+  var hint = document.getElementById('ndSound'), label = hint.lastChild;
+  var A = window.AudioContext || window.webkitAudioContext;
+  if (A) ctx = new A();
+
+  function tone(type, freq, at, dur, vol, attack) {
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur);
   }
-  document.getElementById('ndSound').onclick = function(e){
-    e.stopPropagation();
-    var a = new Audio('shankh.mp3'); a.play().catch(horn);
-    this.disabled = true;
-    n.style.animationDelay = '5.5s';
+  // shankh.mp3 / mani.mp3 റിപ്പോയിൽ ഉണ്ടെങ്കിൽ അത്; ഇല്ലെങ്കിൽ കോഡ് ഉണ്ടാക്കുന്ന നാദം
+  function load(file) {
+    return fetch(file).then(function(r){ return r.arrayBuffer(); })
+      .then(function(b){ return new Promise(function(ok, no){ var p = ctx.decodeAudioData(b, ok, no); if (p) p.catch(no); }); })
+      .catch(function(){ return null; });
+  }
+  var files = ctx ? Promise.all([load('shankh.mp3'), load('mani.mp3')]) : null;
+  function play(buf, at) {
+    var s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start(ctx.currentTime + at);
+  }
+  function sounds() {
+    Promise.race([files, new Promise(function(ok){ setTimeout(ok, 500, [null, null]); })]).then(function(f){
+      if (f[0]) play(f[0], 0);
+      else [1, 2, 3].forEach(function(k){ tone(k === 1 ? 'sawtooth' : 'sine', 295 * k, 0, 2.4, 0.12 / k, 0.5); });
+      // നട തുറക്കുമ്പോൾ മണി
+      [1.6, 2.3, 3.0].forEach(function(at){
+        if (f[1]) return;
+        [[880, 0.16], [1760, 0.07], [2374, 0.05], [3520, 0.03]].forEach(function(p){ tone('sine', p[0], at, 1.6, p[1], 0.01); });
+      });
+      if (f[1]) play(f[1], 1.6);
+    });
+  }
+  function start(withSound) {
+    if (started) return;
+    started = true;
+    n.classList.remove('wait');
+    hint.style.visibility = 'hidden';
+    if (withSound && ctx) sounds();
+  }
+  n.classList.add('wait');
+  var timer;
+  function go() {
+    clearTimeout(timer);
+    if (ctx && ctx.state === 'running') return start(true);
+    // ബ്രൗസർ ശബ്ദം തടഞ്ഞു: ഒരു തൊടൽ വേണം. 6 സെക്കൻഡ് തൊട്ടില്ലെങ്കിൽ ശബ്ദമില്ലാതെ തുറക്കും
+    label.textContent = '🔔 ശ്രീകോവിൽ തുറക്കാൻ തൊടുക';
+    timer = setTimeout(function(){ start(false); }, 6000);
+  }
+  n.onclick = function(){
+    if (started) return n.remove();
+    clearTimeout(timer);
+    if (!ctx) return start(false);
+    ctx.resume().then(function(){ start(true); }, function(){ start(false); });
   };
+  setTimeout(go, 300);
 })();
 </script>
 <svg xmlns="http://www.w3.org/2000/svg" hidden>
