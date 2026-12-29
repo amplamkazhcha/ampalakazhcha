@@ -18,8 +18,10 @@ body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20
 <select id="d" aria-label="ജില്ല"><optgroup label="ഉത്തര മലബാർ"><option selected>കണ്ണൂർ</option><option>കാസർഗോഡ്</option><option>കോഴിക്കോട്</option><option>വയനാട്</option></optgroup><optgroup label="മറ്റു ജില്ലകൾ"><option>മലപ്പുറം</option><option>പാലക്കാട്</option><option>തൃശ്ശൂർ</option><option>എറണാകുളം</option><option>ഇടുക്കി</option><option>കോട്ടയം</option><option>ആലപ്പുഴ</option><option>പത്തനംതിട്ട</option><option>കൊല്ലം</option><option>തിരുവനന്തപുരം</option></optgroup><option value="">എല്ലാ ജില്ലകളും</option></select>
 <div id="n">ലോഡ് ചെയ്യുന്നു...</div><div id="list"></div>
 </main>
+<p style="text-align:center;font-size:.75rem;color:#7a4a30;padding:8px 12px">ക്ഷേത്ര വിവരങ്ങളിൽ ഒരു ഭാഗം: <a href="https://keralatemple.org/sources/">KeralaTemple.org</a>, © OpenStreetMap contributors (ODbL)</p>
 <script>
 const $ = id => document.getElementById(id);
+const hours = v => String(v||'').replace(/Mo-Su/g,'ദിവസവും').replace(/\bPH\b/g,'പൊതു അവധി').replace(/\b(off|closed)\b/g,'അടവ്');
 let data = [], pages = {};
 function parse(s){
   const rows=[]; let row=[], v='', q=false;
@@ -38,7 +40,7 @@ function parse(s){
 }
 function render(){
   const q=$('q').value.trim().toLowerCase(), d=$('d').value;
-  const found=data.filter(t=>(!d||t.district===d)&&[t.temple,t.temple_ml,t.place,t.villege,t.taluk].join(' ').toLowerCase().includes(q));
+  const found=data.filter(t=>(!d||t.district===d)&&[t.temple,t.temple_ml,t.place,t.villege,t.taluk,t.aliases,t.address].join(' ').toLowerCase().includes(q));
   $('n').textContent=found.length+' ക്ഷേത്രങ്ങൾ';
   $('list').replaceChildren(...found.map(t=>{
     const a=document.createElement('a'), name=t.temple_ml||t.temple, place=[t.place,t.villege].filter(Boolean).join(', ');
@@ -46,7 +48,9 @@ function render(){
     a.href=pages[(t.id||'').toLowerCase()]||'khethram.html?'+new URLSearchParams(t.id?{id:t.id}:{t:name,p:place,d:t.district});
     const s=document.createElement('small');
     s.textContent='📍 '+[place,t.district,t.grade&&'ഗ്രേഡ് '+t.grade].filter(Boolean).join(' · ');
-    a.append(name,s); return a;
+    a.append(name,s);
+    if(t.hours){ const o=document.createElement('small'); o.textContent='🕔 '+hours(t.hours); a.append(o); }
+    return a;
   }));
 }
 $('q').oninput=$('d').onchange=render;

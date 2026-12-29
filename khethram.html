@@ -16,9 +16,11 @@ body{background-color:#f6e7c6;background-image:url("data:image/svg+xml,%3Csvg%20
 <header><a href="./">‹ ക്ഷേത്രോത്സവം</a><h1 id="name"></h1><div id="where"></div></header>
 <main><div id="extra" hidden><a class="need" id="addPhoto" target="_blank" rel="noopener">📷 ക്ഷേത്ര ഫോട്ടോ സമർപ്പിക്കൂ</a><a class="go" id="live" target="_blank" rel="noopener" hidden>🔴 ലൈവ് കാണുക</a><div class="gal" id="gal"></div><a class="go" id="addPic" target="_blank" rel="noopener">📷 ഉത്സവ ഫോട്ടോ ചേർക്കുക</a><a class="go" id="addLive" target="_blank" rel="noopener">🔴 ലൈവ് ലിങ്ക് സമർപ്പിക്കുക</a></div><div id="fest"></div><p id="none">ഈ ക്ഷേത്രത്തിലെ ഉത്സവ, പൂജ വിവരങ്ങൾ ഇനിയും ചേർത്തിട്ടില്ല.</p>
 <a class="go" id="map" target="_blank" rel="noopener">🚗 ക്ഷേത്രത്തിലേക്കുള്ള വഴി</a>
-<a class="go" id="share" target="_blank" rel="noopener">📤 വാട്സാപ്പിൽ പങ്കിടുക</a></main>
+<a class="go" id="share" target="_blank" rel="noopener">📤 വാട്സാപ്പിൽ പങ്കിടുക</a><div id="info" style="white-space:pre-line;margin:10px 0"></div></main>
+<p style="text-align:center;font-size:.75rem;color:#7a4a30;padding:8px 12px">ക്ഷേത്ര വിവരങ്ങളിൽ ഒരു ഭാഗം: <a href="https://keralatemple.org/sources/">KeralaTemple.org</a>, © OpenStreetMap contributors (ODbL)</p>
 <script>
 const $ = id => document.getElementById(id);
+const hours = v => String(v||'').replace(/Mo-Su/g,'ദിവസവും').replace(/\bPH\b/g,'പൊതു അവധി').replace(/\b(off|closed)\b/g,'അടവ്');
 const q = new URLSearchParams(location.search), id = (q.get('id')||'').toLowerCase();
 function show(t, p, d){
   const where = [p,d].filter(Boolean).join(', ');
@@ -59,7 +61,9 @@ if (id) {
   // ഉത്സവമോ ഫോട്ടോയോ ഉള്ള ക്ഷേത്രത്തിന് സ്വന്തം പേജുണ്ട്; അങ്ങോട്ട് പോകുന്നു
   get('utsavam.json').then(s=>{const x=JSON.parse(s).find(x=>x.id===id && /^t\/temp-\d{3,}\.html$/.test(x.page)); if(x) location.replace(x.page)}).catch(()=>{});
   get('temples.csv').then(s=>{const t=parse(s).find(x=>(x.id||'').toLowerCase()===id); if(!t) throw 0;
-    show(t.temple_ml||t.temple, [t.place,t.villege].filter(Boolean).join(', '), t.district)})
+    show(t.temple_ml||t.temple, [t.place,t.villege].filter(Boolean).join(', '), t.district);
+    if(t.lat&&t.lng) $('map').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(t.lat+','+t.lng);
+    $('info').textContent=[t.hours&&'🕔 ദർശന സമയം: '+hours(t.hours)+' (പോകും മുമ്പ് ഉറപ്പാക്കുക)', t.address&&'🏠 '+t.address].filter(Boolean).join('\n')})
     .catch(()=>$('none').textContent='ക്ഷേത്ര വിവരം കണ്ടെത്താനായില്ല.');
 }
 </script></body></html>
