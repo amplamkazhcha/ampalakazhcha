@@ -485,5 +485,6 @@ get('utsavam.json').then(JSON.parse).then(j => { news = j.filter(x=>x.news).map(
   .catch(() => { data = sample(); news = ["ഇതൊരു മാതൃകാ വാർത്തയാണ്"]; $('note').textContent = "ടെസ്റ്റ് മോഡ്: ഉത്സവ വിവരങ്ങൾ സാങ്കൽപ്പികമാണ്."; $('note').hidden = false; render(); });
 render();
 </script>
+<script src="popup.js"></script>
 </body>
 </html>
